@@ -1,13 +1,13 @@
 ---
 title: ソシオメディア HIG 100 項目を UI 見直しの物差しにしている話
 date: 2026-10-06
+updated: 2026-12-16
 summary: 確認ダイアログを取り消し通知に置き換える（57・54）、戻るで閉じる（59・60・82）、色だけに頼らない（96）、7mm のタップ領域（78）、寛容な入力（50）。コミットに番号を添えて 2026 年 9〜10 月に全リポジトリを 2 巡した記録。
 tags: [shig, ux, accessibility, design]
-apps: [utility-tracker, agent-cockpit, skydial, acro-finder, resume, snippet-sprint]
+apps: [utility-tracker, skydial, acro-finder, resume, snippet-sprint]
 sources:
   - https://www.sociomedia.co.jp/category/shig
   - https://github.com/tktk7l9/utility-tracker/pull/52
-  - https://github.com/tktk7l9/agent-cockpit/pull/29
   - https://github.com/tktk7l9/acro-finder/pull/49
   - https://github.com/tktk7l9/resume/pull/53
 ---
@@ -20,7 +20,6 @@ sources:
 
 確認ダイアログは「本当に削除しますか？」を毎回読ませる割に、慣れると読まずに OK を押します。代わりに即座に実行して、取り消せる通知を出す方針です。
 
-- agent-cockpit PR #29: 直前の保存・削除・復元を取り消す undo IPC を追加
 - utility-tracker PR #52: 追加・編集も取り消せるように
 - skydial PR #21: GPS で位置を取ったあとも元の位置に戻せる
 - snippet-sprint PR #22: タイピングのミスを取り消す
@@ -57,5 +56,5 @@ sumai-log の見直しでは未登録の「—」と空の枠を消し、css-ate
 
 - [ソシオメディア ヒューマンインターフェースガイドライン](https://www.sociomedia.co.jp/category/shig)
 - [utility-tracker PR #52](https://github.com/tktk7l9/utility-tracker/pull/52)・PR #45・PR #46
-- [agent-cockpit PR #29](https://github.com/tktk7l9/agent-cockpit/pull/29)、[acro-finder PR #49](https://github.com/tktk7l9/acro-finder/pull/49)、[resume PR #53](https://github.com/tktk7l9/resume/pull/53)
+- [acro-finder PR #49](https://github.com/tktk7l9/acro-finder/pull/49)、[resume PR #53](https://github.com/tktk7l9/resume/pull/53)
 - skydial PR #20・#21、snippet-sprint PR #22、css-atelier PR #21・#22

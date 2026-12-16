@@ -1,16 +1,17 @@
 ---
 title: 常時 3D 描画でモバイルの Lighthouse を落とさない工夫
 date: 2026-10-06
+updated: 2026-12-16
 summary: Lumen Bloom のモバイル Performance 45 → 99 までにやったこと。適応フレームレート、影パスの動的停止、段階的な初期化と compileAsync、タブ非表示で全停止。Skydial・Snippet Sprint の遅延読込とあわせて。
 tags: [threejs, performance, lighthouse, lumen-bloom, skydial]
-apps: [lumen-bloom, skydial, snippet-sprint, hyper-tetris, tricking-3d]
+apps: [lumen-bloom, skydial, snippet-sprint, tricking-3d]
 sources:
   - https://github.com/tktk7l9/lumen-bloom
   - https://github.com/tktk7l9/skydial
   - https://github.com/tktk7l9/snippet-sprint
 ---
 
-Three.js のアプリは 5 本あります。Hyper Tetris（4D〜6D のテトリス）、Tricking 3D Analyzer、Snippet Sprint（タイピングゲーム）、Skydial（太陽・月トラッカー）、Lumen Bloom（3D ウォールペーパー）です。どれも Vite + バニラ TypeScript で、フレームワークは使っていません。
+Three.js のアプリは 4 本あります。Tricking 3D Analyzer、Snippet Sprint（タイピングゲーム）、Skydial（太陽・月トラッカー）、Lumen Bloom（3D ウォールペーパー）です。どれも Vite + バニラ TypeScript で、フレームワークは使っていません。
 
 このうち Lumen Bloom だけが「常時描画」です。置き時計のように一日中つけておく前提なので、ゲームのように「操作中だけ 60fps」という逃げ道がありません。モバイルの Lighthouse Performance が最初 45 だったところから 99 まで持っていった記録を中心に書きます。
 
@@ -46,11 +47,11 @@ Three.js のアプリは 5 本あります。Hyper Tetris（4D〜6D のテトリ
 
 `visibilitychange` で描画ループと天気のポーリングを止め、Wake Lock は復帰時に取り直します。`prefers-reduced-motion` のときは静止画です。位置情報はボタンのクリック（ユーザージェスチャー）からしか要求しません。
 
-## ほかの 4 本: 読み込む前に始めない
+## ほかの 3 本: 読み込む前に始めない
 
-常時描画でない 4 本は、Three.js を初期バンドルから外すのがほぼすべてです。Skydial はドーム（Three.js）・地図（Leaflet）・AR をタブの初回表示時に `import()` し、初期バンドルは 17.4kB gzip です。天体計算は依存ゼロの Meeus 準拠の自前実装なので、Three.js なしで数値は出せます。Snippet Sprint はゲーム本体を最初のポインタ/キー入力で読み込みます。アイドル時に先読みするとコールドロードの計測に Three.js が入ってしまい、スコアが下がったためです。Hyper Tetris と Tricking 3D はタイトル画面を `index.html` にインラインで置き、クリックで本体を読みます。
+常時描画でない 3 本は、Three.js を初期バンドルから外すのがほぼすべてです。Skydial はドーム（Three.js）・地図（Leaflet）・AR をタブの初回表示時に `import()` し、初期バンドルは 17.4kB gzip です。天体計算は依存ゼロの Meeus 準拠の自前実装なので、Three.js なしで数値は出せます。Snippet Sprint はゲーム本体を最初のポインタ/キー入力で読み込みます。アイドル時に先読みするとコールドロードの計測に Three.js が入ってしまい、スコアが下がったためです。Tricking 3D はタイトル画面を `index.html` にインラインで置き、クリックで本体を読みます。
 
-5 本の 2026-09-30 計測はモバイルで Hyper Tetris 100、Tricking 3D 100、Snippet Sprint 100、Lumen Bloom 98、Skydial 96 です。
+4 本の 2026-09-30 計測はモバイルで Tricking 3D 100、Snippet Sprint 100、Lumen Bloom 98、Skydial 96 です。
 
 ## 参考
 

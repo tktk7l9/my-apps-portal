@@ -1,13 +1,13 @@
 ---
 title: テスト方針 — 純ロジック層は 100% ゲート、UI 層は jsdom の振る舞いテスト
 date: 2026-10-06
+updated: 2026-12-16
 summary: engine/lib を純関数に寄せて 100% の閾値を CI で強制し、2026-09-28〜10-01 に全リポジトリで UI 層にも jsdom + Testing Library の振る舞いテストと「実測値の 2 ポイント下」のゲートを足した経緯。書いて見つかったバグも。
 tags: [testing, vitest, coverage, ci]
-apps: [css-atelier, lumen-bloom, agent-cockpit, acro-finder, snippet-sprint, roba-hud]
+apps: [css-atelier, lumen-bloom, acro-finder, snippet-sprint, roba-hud]
 sources:
   - https://github.com/tktk7l9/css-atelier/pull/23
   - https://github.com/tktk7l9/acro-finder/pull/50
-  - https://github.com/tktk7l9/agent-cockpit
   - https://github.com/tktk7l9/snippet-sprint
   - https://github.com/tktk7l9/roba-hud
 ---
@@ -20,7 +20,6 @@ sources:
 
 - css-atelier / glsl-atelier / snippet-sprint: `src/engine`（採点・出題・統計）
 - lumen-bloom / skydial / somewhere-now: `src/astro` などの天体計算と状態導出。skydial は JPL Horizons・USNO・pvlib-python で生成した fixture と突き合わせる
-- agent-cockpit: `src/lib`。設定ファイルの編集を `FileSnapshot → FileEdit` の純関数にし、書き込みは `planMutation` に一本化。これで Electron 抜きの plain Node で 100% を測れる
 - roba-hud（Swift）: `scripts/coverage-gate.sh` が lib 10 ファイルを行 100% で止める。vitest ではなく llvm-cov
 
 UI や描画層は意図的に外します。snippet-sprint の README にあるとおり、`src/render`（Three.js/WebGL）は jsdom に WebGL がないので対象外です。
@@ -48,11 +47,11 @@ UI や描画層は意図的に外します。snippet-sprint の README にある
 
 多くのリポジトリで CI は `typecheck → lint → coverage → build` の順です。Next 16 では `next build` が lint を走らせないので、lint のステップを明示しないとどこでも走りません。セキュリティ系は gitleaks と `npm audit` のゲートを足し、2026-10-03 からは例外リストつきの `scripts/audit-gate.mjs` に置き換えました（ai-primer・acro-finder・このポートフォリオ）。
 
-テスト件数は 2026-10-05 時点で service-anatomy 1,873・sumai-log 1,581・somewhere-now 683・ai-primer 544・chronoscroll 498・skydial 460・agent-cockpit 421・acro-finder 403 などで、合計は一覧ページの上部に出しています。
+テスト件数は 2026-10-05 時点で service-anatomy 1,873・sumai-log 1,581・somewhere-now 683・ai-primer 544・chronoscroll 498・skydial 460・acro-finder 403 などで、合計は一覧ページの上部に出しています。
 
 ## 参考
 
 - [css-atelier PR #23](https://github.com/tktk7l9/css-atelier/pull/23) — UI 層の jsdom テストと隠れたキャンバスのバグ
 - [acro-finder PR #50](https://github.com/tktk7l9/acro-finder/pull/50) — UI 層のカバレッジ 50% → 99%
-- agent-cockpit README（純関数 lib と planMutation）、roba-hud `scripts/coverage-gate.sh`
+- roba-hud `scripts/coverage-gate.sh`
 - 各リポジトリの `vitest.config.ts` の `coverage.thresholds`

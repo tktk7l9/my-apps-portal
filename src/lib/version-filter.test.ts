@@ -109,7 +109,7 @@ describe("collectVersionCheckEntries", () => {
   });
 
   it("skips projects that declare staticTech entirely", () => {
-    // agent-cockpit declares only majors, React "19" / TypeScript "6.0",
+    // A project that declares only majors, React "19" / TypeScript "6.0",
     // so comparing against the npm registry would always report outdated
     const projects = [
       { techVersions: [nextTech] },

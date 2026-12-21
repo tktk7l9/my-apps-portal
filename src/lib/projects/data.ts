@@ -2,8 +2,10 @@ import type { Category, RawProject } from "./types";
 
 // Content counts quoted in description / technicalOverview / notes (articles, lessons, facilities,
 // events, ...) were checked against each repository's origin default branch on 2026-11-02. testCoverage
-// figures come from that head's green CI run on the same day; lifeplan-simulator (its CI runs no coverage)
-// and my-apps-portal were run locally, ai-news-feed-app adds its two suites, and sumai-log adds its four.
+// figures were re-read on 2026-12-21 from the latest green CI run of each default branch (its date is the
+// measuredAt); lifeplan-simulator (its CI runs no coverage) was run locally that day, ai-news-feed-app adds
+// its two suites, and sumai-log adds its four. securityScores were re-run on 2026-12-21 from each lockfile
+// (npm audit --omit=dev / pnpm audit --prod; totalDependencies is the production count).
 // roba-hud has not changed since its CI of 2026-10-06 and cannot be rebuilt with the current local toolchain.
 export const rawProjects: RawProject[] = [
   {
@@ -80,13 +82,13 @@ export const rawProjects: RawProject[] = [
       "人気サービスを技術・UX・ビジネスの4面から解剖する日本語/英語マガジン。記事の整合性はCIで自動検証する。",
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 2965, measuredAt: "2026-11-02",
+      tests: 2965, measuredAt: "2026-12-16",
       notes: "engine(markdown/articles/tech/seo/feed/format)+i18n層を100%閾値ゲート。content.test.tsが全記事の横断整合性(ja/en言語中立フィールド等価・出典https+閲覧日・スコア0-5/0.5刻み・confirmed技術に一次情報URL必須・h2 4本以上・scorecard/techstack各1回・CJK括弧隣接の強調失敗検出・expiresの形式とja/enの日付一致)をCI強制。記事を追加すると自動でテスト対象に入る",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 127, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る",
+      totalDependencies: 128, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
     },
     lighthouseScores: {
       performance: 94, accessibility: 100, bestPractices: 100, seo: 100,
@@ -144,12 +146,12 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 100, branches: 99.39, functions: 100, lines: 100,
-      tests: 402, measuredAt: "2026-11-02",
+      tests: 402, measuredAt: "2026-12-16",
       notes: "純ロジック層(astro太陽/月/月相・フィロタキシス/花びら曲面/花瓶プロファイル/花束レイアウト・天気クライアント/WMOマッピング/staleness・シーン状態導出・URLパラメータ)を100%閾値ゲート。天体計算はMeeus例題+JPL Horizons(~0.01°)+USNO輝面比(±5%)で突合。DOM層(src/ui・orchestrator)もjsdomの振る舞いテストで計測し98%前後の閾値でゲート(数値は全体)。WebGL描画層(src/scene)は対象外",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 2, tool: "npm", measuredAt: "2026-10-05",
+      totalDependencies: 2, tool: "npm", measuredAt: "2026-12-21",
       notes: "npm audit 0件。実行時依存はthreeのみ（天体計算・天気マッピングは自前）",
     },
     secretScan: { leaks: 0, commits: 70, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
@@ -284,13 +286,13 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 99.41, branches: 93.65, functions: 99.53, lines: 99.94,
-      tests: 606, measuredAt: "2026-11-02",
+      tests: 606, measuredAt: "2026-12-16",
       notes: "純ロジック層(src/lib: 時間スケール/LOD/仮想化/レイアウト/フィルタ/URL状態/検索/和暦/特集 + pipeline/lib: wikitextパーサー/スコアリング/分類/キュレーション/近似重複排除/関連イベント算出/特集ビルド/要約の残骸検出 + worker: R2配信Workerのパス解決/ヘッダー/304・404・405 + scripts/lib: _headers生成/R2差分同期の計画・大量削除の安全弁)を100%閾値ゲート。実ブラウザスモーク120シナリオ(ズーム/詳細/フィルタ/検索ジャンプ/URL復元/モバイル/年代ジャンプ/個別ページ/ズームゲージ/特集一覧・個別・年表連動/ディープリンク)をCI+本番URLでPASS。UI層(コンポーネント/状態/検索Worker/ルート)も計測し到達値-2ptの閾値でゲート(数値は全体)",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 2, tool: "npm", measuredAt: "2026-10-05",
-      notes: "npm audit 0件（cookieはoverrideで^0.7.2に固定）。実行時依存はminisearchのみ（@vercel/analyticsは削除）。wrangler / @aws-sdk/client-s3 はデプロイ・R2同期用のdevDependencies",
+      totalDependencies: 2, tool: "npm", measuredAt: "2026-12-21",
+      notes: "npm audit 0件。実行時依存はminisearchのみ（@vercel/analyticsは削除）。wrangler / @aws-sdk/client-s3 はデプロイ・R2同期用のdevDependencies",
     },
     secretScan: { leaks: 0, commits: 109, measuredAt: "2026-10-05" },
     securityHeaders: {
@@ -357,12 +359,12 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 1835, measuredAt: "2026-11-02",
-      notes: "src/lib（純粋関数）を 100% ゲート（数値は src/lib）。lib テスト 1193 に加え、実 D1 に対する server テスト 320・UI テスト 230（UI 層は statements 93.18%）・scripts テスト 92",
+      tests: 2113, measuredAt: "2026-12-17",
+      notes: "src/lib（純粋関数）を 100% ゲート（数値は src/lib）。lib テスト 1366 に加え、実 D1 に対する server テスト 362・UI テスト 292（UI 層は statements 93.91%）・scripts テスト 93",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 185, tool: "npm", measuredAt: "2026-10-05",
+      totalDependencies: 154, tool: "npm", measuredAt: "2026-12-21",
     },
   },
   {
@@ -425,13 +427,13 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 99.27, branches: 97.36, functions: 99.55, lines: 99.66,
-      tests: 751, measuredAt: "2026-11-02",
+      statements: 99.27, branches: 97.38, functions: 99.56, lines: 99.66,
+      tests: 752, measuredAt: "2026-12-16",
       notes: "純ロジック層(天体計算・ドメイン・YouTube APIクライアント・生存更新アルゴリズム・休憩モードの行き先選定・ピン描画)を100%閾値ゲート。配信タイトルによるカメラ識別は、同一チャンネル内の紛らわしいタイトル群で取り違えないことを検証。昼夜判定は6都市の現地時計と突合、クォータ会計は予算切れの打ち切りと失敗時の計上まで検証。app/api/ui層も閾値付きで計測(数値は全体)。Leaflet/MapLibreの描画層(map.ts/globe.ts)は対象外",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 32, tool: "npm", measuredAt: "2026-10-05",
+      totalDependencies: 32, tool: "npm", measuredAt: "2026-12-21",
       notes: "npm audit 0件。実行時依存は地図まわり(leaflet / leaflet.markercluster / maplibre-gl)・effect・フォントで、天体計算は自前",
     },
     secretScan: { leaks: 0, commits: 144, measuredAt: "2026-10-05" },
@@ -490,12 +492,12 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 98.85, branches: 95.32, functions: 98.9, lines: 99.18,
-      tests: 479, measuredAt: "2026-11-02",
+      tests: 479, measuredAt: "2026-12-16",
       notes: "純ロジック層(astro/state/i18n/測地/AR姿勢・投影/朔望ソルバー/偏角/TZ推定/日射sunsim一式+室内床パッチ幾何)を100%閾値ゲート。天体計算はJPL Horizons(0.002°一致)・USNO(出没±75s・朔望±10分)・極夜白夜/月の出なし日エッジ込みで突合。日射はpvlib-python生成fixtureと0.1%突合+物理不変量(冬至南面>夏至南面・冬至の床侵入深さ>夏至等)。UI層(app/main/ui/views)も96%前後の閾値で計測(数値は全体)",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 3, tool: "npm", measuredAt: "2026-10-05",
+      totalDependencies: 3, tool: "npm", measuredAt: "2026-12-21",
       notes: "npm audit 0件。実行時依存はthree/leafletのみ（天体計算・日射計算は自前）",
     },
     secretScan: { leaks: 0, commits: 79, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
@@ -545,13 +547,13 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 98.23, branches: 94.62, functions: 96.75, lines: 98.81,
-      tests: 422, measuredAt: "2026-11-02",
+      tests: 422, measuredAt: "2026-12-16",
       notes: "lib層(aggregate/csv/domain/export/utils)を100%閾値ゲート。UI層(components/app)も閾値付きで計測(数値は全体)。supabase.ts(ネットワーク)とpdfText.tsは対象外",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 87, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る",
+      totalDependencies: 93, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
     },
     secretScan: { leaks: 0, commits: 105, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
     securityHeaders: {
@@ -590,13 +592,13 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 97, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 96.04, branches: 84.09, functions: 95.03, lines: 97.08,
-      tests: 543, measuredAt: "2026-11-02",
+      tests: 543, measuredAt: "2026-12-21",
       notes: "lib層 99.87% / 全体 96.04%（statements。CI はカバレッジを出さないのでローカルで計測）。Slider/Three.js/SaveDialog/ImportDialog の interaction と、/simulator の遅延読み込み（検証スキーマ・後続ステップ）を網羅",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 126, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る",
+      totalDependencies: 116, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
     },
     secretScan: { leaks: 0, commits: 149, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
     securityHeaders: {
@@ -635,13 +637,13 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 97, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 98.88, branches: 93.34, functions: 99.34, lines: 99.52,
-      tests: 550, measuredAt: "2026-11-02",
+      tests: 550, measuredAt: "2026-12-16",
       notes: "lib 配下は lib/housing が 99.19%、ほかは 100% / 全体 98.88%（statements）。Select/Dialog/Input/各 step interaction と、/simulator の遅延読み込み・事前生成 HTML まで網羅",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 169, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る",
+      totalDependencies: 162, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
     },
     secretScan: { leaks: 0, commits: 114, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
     securityHeaders: {
@@ -683,13 +685,13 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 95, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 223, measuredAt: "2026-11-02",
+      tests: 223, measuredAt: "2026-12-16",
       notes: "カバレッジの数値は vitest の UI テスト 67 件（components・app の .tsx、OG 画像を除く）のもの。lib（RSS の取得・Gemini の要約・候補の選び方・CSP の nonce・Cron の認証など）は Node の test runner で別に 156 件を実行していて、カバレッジは計測していない。テスト件数は両方の合計",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 33, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る",
+      totalDependencies: 39, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
     },
     secretScan: { leaks: 0, commits: 130, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
     securityHeaders: {
@@ -725,12 +727,12 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 100, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 99.77, branches: 98.8, functions: 100, lines: 99.87,
-      tests: 1904, measuredAt: "2026-11-02",
+      tests: 1904, measuredAt: "2026-12-17",
       notes: "src/ui・src/state・src/lib・main.ts と技のデータ（catalog/authoring/rig）を閾値つきで計測（Three.js の描画層は WebGL が要るため対象外）。plausibility.test.ts・takeoff.test.ts などが全技の動き（床を貫かない・踏切足と着地足・股関節の可動域・接触のキーポイントと実際の接地の時刻・接地した手足の滑り・終わりの姿勢・踏切前の身体の回転）と、技ごとの契約（回転量・手をつく順番）を数値で検査",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 2, tool: "npm", measuredAt: "2026-10-05",
+      totalDependencies: 2, tool: "npm", measuredAt: "2026-12-21",
     },
     secretScan: { leaks: 0, commits: 60, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
     securityHeaders: {
@@ -770,12 +772,12 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 97, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 98.66, branches: 95.48, functions: 100, lines: 99.25,
-      tests: 215, measuredAt: "2026-11-02",
+      tests: 215, measuredAt: "2026-12-16",
       notes: "UI層（components・App Router のページ）と i18n・lib を計測し、components と app には実測の2ポイント下の閾値（OG 画像は対象外）。trust-boundary.test.tsx が dangerouslySetInnerHTML を許可リストのファイル（JSON-LD のみ）に限り、worker-entry.test.ts と open-next-config.test.ts が Worker の入口とキャッシュの設定を固定",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 22, tool: "pnpm", measuredAt: "2026-10-05",
+      totalDependencies: 22, tool: "pnpm", measuredAt: "2026-12-21",
       notes: "pnpm audit --prod 0件",
     },
     secretScan: { leaks: 0, commits: 130, measuredAt: "2026-10-05" },
@@ -815,13 +817,13 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 96, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 98.9, branches: 97.8, functions: 100, lines: 100,
-      tests: 146, measuredAt: "2026-11-02",
+      tests: 146, measuredAt: "2026-12-16",
       notes: "src 配下を OG 画像を除いてすべて計測し、閾値は lines 98 / statements 96 / functions 98 / branches 93。csp-nonce.test.ts・worker-entry.test.ts・raw-html.test.ts が nonce の付け方・Worker の入口・生 HTML の出口を固定",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 37, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る",
+      totalDependencies: 19, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
     },
     secretScan: { leaks: 0, commits: 140, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
     securityHeaders: {
@@ -863,13 +865,13 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 92, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 474, measuredAt: "2026-11-02",
+      tests: 474, measuredAt: "2026-12-16",
       notes: "CI のカバレッジゲートは src/lib の純ロジック25ファイル(stats / version-status / featured / ogp / settled / security-score / blog の frontmatter・render・feed など)を100%閾値で強制。ブログ記事は content.test.ts が全記事の frontmatter・日付・アプリ id・内部リンク・出典節を検証。UIコンポーネント・app層は対象外",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 335, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る。CI は例外リスト＋期限つきの audit-gate と gitleaks を強制",
+      totalDependencies: 110, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）。CI は例外リスト＋期限つきの audit-gate と gitleaks を強制",
     },
     secretScan: { leaks: 0, commits: 170, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
     securityHeaders: { grade: "A+", score: 125, passed: 12, total: 12, measuredAt: "2026-10-27" },
@@ -908,13 +910,13 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 98.94, branches: 97.08, functions: 99.1, lines: 99.64,
-      tests: 448, measuredAt: "2026-11-02",
+      tests: 448, measuredAt: "2026-12-16",
       notes: "計測対象は lib層 + コンポーネント + app(地図ライブラリ依存の InteractiveMap を除く)。全体に閾値ゲート(lines 97 / statements 96 / functions 96 / branches 94)を設定",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 25, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る",
+      totalDependencies: 26, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
     },
     secretScan: { leaks: 0, commits: 100, measuredAt: "2026-10-05" },
     securityHeaders: {
@@ -953,12 +955,12 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 99.51, branches: 97.58, functions: 100, lines: 99.88,
-      tests: 265, measuredAt: "2026-11-02",
+      tests: 265, measuredAt: "2026-12-17",
       notes: "engine(純ロジック)を100%閾値ゲート。ui/input/modes/audio層も96〜98%の閾値で計測(数値は全体)。描画(render)層は対象外",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 2, tool: "npm", measuredAt: "2026-10-05",
+      totalDependencies: 2, tool: "npm", measuredAt: "2026-12-21",
       notes: "依存は three のみ（+ dev: vite/vitest/typescript）。npm audit 0件",
     },
     secretScan: { leaks: 0, commits: 62, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
@@ -994,12 +996,12 @@ export const rawProjects: RawProject[] = [
     emoji: "🎨",
     testCoverage: {
       statements: 99.7, branches: 97.8, functions: 99.72, lines: 99.85,
-      tests: 3259, measuredAt: "2026-11-02",
+      tests: 3259, measuredAt: "2026-12-16",
       notes: "engine(content/validate/tokenize/viz-map/progress)を100%閾値ゲート。ui/sandbox/viz層も96%前後の閾値で計測(数値は全体)。全248レッスンの解答を実ブラウザ(headless Chrome・CDP)で巡回してPASS確認(2026-10-13)。実ブラウザで記録した矩形と computed 値を再生する recorded-snapshots.test.ts で、新規レッスンは starter 不合格・解答合格を固定",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 2, tool: "npm", measuredAt: "2026-10-05",
+      totalDependencies: 2, tool: "npm", measuredAt: "2026-12-21",
       notes: "依存は three のみ（+ dev: vite/vitest/typescript）。npm audit 0件",
     },
     lighthouseScores: {
@@ -1039,12 +1041,12 @@ export const rawProjects: RawProject[] = [
     emoji: "🌌",
     testCoverage: {
       statements: 99.54, branches: 98.91, functions: 98.56, lines: 99.78,
-      tests: 1905, measuredAt: "2026-11-02",
+      tests: 1905, measuredAt: "2026-12-17",
       notes: "engine(content/validate/color/sample/tokenize/progress)を100%閾値ゲート。ui/sandbox層も97%前後の閾値で計測(数値は全体)。全188レッスンの解答が通り初期コードが通らないことを solvable.test.ts(シェーダーはJS移植で採点格子を評価・Three.jsは実threeで実行)で検証し、実ブラウザ(headless Chrome・CDP)でも4種の画面サイズで168/168 PASS(2026-10-13)。サンドボックス隔離（不透明オリジンで親アクセス遮断）も実証",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 2, tool: "npm", measuredAt: "2026-10-05",
+      totalDependencies: 2, tool: "npm", measuredAt: "2026-12-21",
       notes: "依存は three のみ（+ dev: vite/vitest/typescript/esbuild）。npm audit 0件",
     },
     lighthouseScores: {
@@ -1087,13 +1089,13 @@ export const rawProjects: RawProject[] = [
     emoji: "🧭",
     testCoverage: {
       statements: 99.66, branches: 98.81, functions: 100, lines: 100,
-      tests: 1616, measuredAt: "2026-11-02",
+      tests: 1616, measuredAt: "2026-12-16",
       notes: "engine(content/quiz/progress/freshness/markdown)+i18n+lib層（CSP と nonce の処理）を100%閾値ゲート。content.test.tsが147レッスン+モデル16件+年表164件+用語203語の整合性(id一意・ja/en非空・出典https・lastVerified妥当・日付昇順等)を横断検証。加えてquiz-block中心にUIコンポーネント層のテスト29本(jsdom+testing-library)を追加し、locale-switcherの実装バグ(pathname未検出時のフォールバック不備)を検出・修正。components/app層も95%前後の閾値で計測(数値は全体)。trust-boundary.test.tsx が dangerouslySetInnerHTML を許可リストのファイルに限り、敵対的な入力で生 HTML が出ないことを検証",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 103, tool: "npm", measuredAt: "2026-10-05",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存には修正版の無い開発時専用の勧告 GHSA-vfj7-8cjw-p6xm（braces・eslint-config-next 経由で lint 時のみ使用）が残る",
+      totalDependencies: 104, tool: "npm", measuredAt: "2026-12-21",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
     },
     lighthouseScores: {
       performance: 96, accessibility: 100, bestPractices: 100, seo: 100,

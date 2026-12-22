@@ -1,4 +1,4 @@
-import type { Element, ElementContent, RootContent } from "hast";
+import type { Element, ElementContent, Root, RootContent } from "hast";
 import { toString as textContent } from "hast-util-to-string";
 import rehypeSanitize, { defaultSchema, type Options as SanitizeSchema } from "rehype-sanitize";
 import rehypeSlug from "rehype-slug";
@@ -17,6 +17,7 @@ import { unified } from "unified";
  *   plugin cannot emit <script>, inline handlers or javascript: URLs.
  * - Heading ids come from rehype-slug (for the table of contents / deep links).
  * - The table of contents is read from the same sanitised tree, not from the HTML string.
+ * - Tables and code blocks scroll sideways on a phone, so they take keyboard focus (WCAG 2.1.1).
  */
 
 const schema: SanitizeSchema = {
@@ -32,7 +33,22 @@ const processor = unified()
   .use(remarkRehype)
   .use(rehypeSlug)
   .use(rehypeSanitize, schema)
+  .use(() => makeScrollBoxesAccessible)
   .use(rehypeStringify);
+
+/**
+ * Tables and code blocks are their own scroll boxes (`display: block; overflow-x: auto`): without a tab stop, a
+ * keyboard cannot reach the part that is cut off. GFM needs a header row, so the corner of a comparison table is
+ * an empty <th>, which a screen reader announces as a nameless header; it becomes a plain cell.
+ */
+function makeScrollBoxesAccessible(node: Root | Element): void {
+  for (const child of node.children) {
+    if (child.type !== "element") continue;
+    if (child.tagName === "table" || child.tagName === "pre") child.properties.tabIndex = 0;
+    if (child.tagName === "th" && textContent(child).trim() === "") child.tagName = "td";
+    makeScrollBoxesAccessible(child);
+  }
+}
 
 export type Heading = { id: string; text: string; level: 2 | 3 };
 

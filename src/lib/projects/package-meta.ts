@@ -56,10 +56,10 @@ export const packageMeta: Record<string, PackageMeta> = {
         ? "https://github.com/supabase/supabase-js/releases"
         : `https://github.com/supabase/supabase-js/releases/tag/v${v}`,
   },
-  "@google/generative-ai": {
-    displayName: "Gemini API",
-    docsUrl: "https://ai.google.dev/gemini-api/docs",
-    versionUrl: (v) => `https://github.com/google-gemini/generative-ai-js/releases/tag/v${v}`,
+  effect: {
+    displayName: "Effect",
+    docsUrl: "https://effect.website/docs",
+    versionUrl: (v) => `https://www.npmjs.com/package/effect/v/${v}`,
   },
   tailwindcss: {
     displayName: "Tailwind CSS",
@@ -86,11 +86,6 @@ export const packageMeta: Record<string, PackageMeta> = {
     displayName: "unified",
     docsUrl: "https://unifiedjs.com/learn/",
     versionUrl: (v) => `https://github.com/unifiedjs/unified/releases/tag/${v}`,
-  },
-  minisearch: {
-    displayName: "MiniSearch",
-    docsUrl: "https://lucaong.github.io/minisearch/",
-    versionUrl: (v) => `https://github.com/lucaong/minisearch/releases/tag/v${v}`,
   },
 };
 

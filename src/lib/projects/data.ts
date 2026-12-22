@@ -51,7 +51,7 @@ export const rawProjects: RawProject[] = [
     id: "service-anatomy",
     name: "Service Anatomy",
     description:
-      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事138本+2サービスを突き合わせる比較解剖50本。入力した内容がAIの学習に使われるかを48サービスで比べる一覧も持つ。技術1,141件・タグ256件・カテゴリ7件の横断ページを含め3,198ページ（sitemapのURL数）を全てビルド時に生成する。",
+      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事142本+2サービスを突き合わせる比較解剖50本。入力した内容がAIの学習に使われるかを50サービスで比べる一覧も持つ。技術1,162件・タグ256件・カテゴリ7件の横断ページを含め3,248ページ（sitemapのURL数）を全てビルド時に生成する。",
     trackedPackages: ["next", "react", "unified"],
     category: "Other",
     platform: "web",
@@ -68,7 +68,7 @@ export const rawProjects: RawProject[] = [
     ogImage: "/og/service-anatomy.webp",
     favicon: "/favicons/service-anatomy.svg",
     technicalOverview:
-      "Next.js 16 (App Router) + React 19。全HTMLルートを全ルートSSG(generateStaticParams + dynamicParams=false)で3,198ページを事前生成し、Cloudflare Workers から配信。Worker には Next のサーバーを入れず OpenNext のルーティング層だけを載せ、起動時に読むスクリプトを 13.9MB から 2.1MB にした（gzip 後 2.2MB → 0.1MB）。サーバーが要るルートが増えたらビルドを失敗させる。CSPはnext.configの静的ヘッダーを基準に、HTMLはWorkerの入口で毎リクエストのnonceへ差し替える（nonceはインラインのJavaScriptだけに付ける）。\n\n記事はcontent/articles/<slug>/{ja,en}.mdのgray-matter frontmatter(解剖スコア・techStack確度3段階・出典)+remark-directive拡張(:::fact/:::guess/:::pull/::scorecard/::techstack)。ディレクティブはマーカーdiv化→純関数split→Reactコンポーネントをinterleave描画(dangerouslySetInnerHTML内にコンポーネントを差し込む問題を回避)。ja/enの言語中立フィールド等価・confirmedへの一次情報URL必須をcontent.test.tsがCI強制。キャンペーンの終了日のように期限のある記述はfrontmatterのexpiresに登録し、期限を過ぎるとnpm run freshnessとテストのtodoに一覧で出る。\n\nヒーローは著作権フリーのシード生成SVG解剖図。エディトリアルデザイン(欧文セリフNewsreader約2KBのみWebフォント・JP明朝はシステム=2026-07-16 の実測で LH perf 72→99)。RSS 2.0/sitemap(hreflang)/BlogPosting JSON-LD/記事別動的OG(スコア入り雑誌表紙風)。",
+      "Next.js 16 (App Router) + React 19。全HTMLルートを全ルートSSG(generateStaticParams + dynamicParams=false)で3,248ページを事前生成し、Cloudflare Workers から配信。Worker には Next のサーバーを入れず OpenNext のルーティング層だけを載せ、起動時に読むスクリプトを 13.9MB から 2.1MB にした（gzip 後 2.2MB → 0.1MB）。サーバーが要るルートが増えたらビルドを失敗させる。CSPはnext.configの静的ヘッダーを基準に、HTMLはWorkerの入口で毎リクエストのnonceへ差し替える（nonceはインラインのJavaScriptだけに付ける）。\n\n記事はcontent/articles/<slug>/{ja,en}.mdのgray-matter frontmatter(解剖スコア・techStack確度3段階・出典)+remark-directive拡張(:::fact/:::guess/:::pull/::scorecard/::techstack)。ディレクティブはマーカーdiv化→純関数split→Reactコンポーネントをinterleave描画(dangerouslySetInnerHTML内にコンポーネントを差し込む問題を回避)。ja/enの言語中立フィールド等価・confirmedへの一次情報URL必須をcontent.test.tsがCI強制。キャンペーンの終了日のように期限のある記述はfrontmatterのexpiresに登録し、期限を過ぎるとnpm run freshnessとテストのtodoに一覧で出る。\n\nヒーローは著作権フリーのシード生成SVG解剖図。エディトリアルデザイン(欧文セリフNewsreader約2KBのみWebフォント・JP明朝はシステム=2026-07-16 の実測で LH perf 72→99)。RSS 2.0/sitemap(hreflang)/BlogPosting JSON-LD/記事別動的OG(スコア入り雑誌表紙風)。",
     architecture: {
       layers: [
         { nodes: [{ label: "ブラウザ", sublabel: "静的HTML中心(クライアントJS最小) / light-dark自動 / 言語切替", kind: "client" }], connector: "HTTPS" },
@@ -82,7 +82,7 @@ export const rawProjects: RawProject[] = [
       "人気サービスを技術・UX・ビジネスの4面から解剖する日本語/英語マガジン。記事の整合性はCIで自動検証する。",
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 3045, measuredAt: "2026-12-23",
+      tests: 3105, measuredAt: "2026-12-23",
       notes: "engine(markdown/articles/tech/seo/feed/format)+i18n層を100%閾値ゲート。content.test.tsが全記事の横断整合性(ja/en言語中立フィールド等価・出典https+閲覧日・スコア0-5/0.5刻み・confirmed技術に一次情報URL必須・h2 4本以上・scorecard/techstack各1回・CJK括弧隣接の強調失敗検出・expiresの形式とja/enの日付一致)をCI強制。記事を追加すると自動でテスト対象に入る",
     },
     securityScores: {
@@ -592,7 +592,7 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 97, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 96.04, branches: 84.02, functions: 95.36, lines: 97.07,
-      tests: 627, measuredAt: "2026-12-22",
+      tests: 630, measuredAt: "2026-12-23",
       notes: "lib層 99.87% / 全体 96.04%（statements。CI はカバレッジを出さないのでローカルで計測）。Slider/Three.js/SaveDialog/ImportDialog の interaction と、/simulator の遅延読み込み（検証スキーマ・後続ステップ）を網羅",
     },
     securityScores: {
@@ -671,7 +671,7 @@ export const rawProjects: RawProject[] = [
     ogImage: "/og/ai-news-feed-app.webp",
     favicon: "/favicons/ai-news-feed-app.svg",
     technicalOverview:
-      "Cloudflare Cron Triggers が毎朝6時(JST)に2つのジョブを順に動かす。1つ目が各社 RSS を取得(rss-parser)して Supabase(Postgres)に保存し、2つ目が Gemini で日本語ダイジェストを生成して保存する。無料プランの上限（CPU 10ミリ秒・外部リクエスト50回）は Worker の呼び出しごとにかかるので、ジョブは別々の呼び出しに分けている。閲覧時は Next.js が Supabase から取得して配信する。古い記録を消すクリーンアップ用 Cron も備える。Gemini の混雑は 15秒・45秒・135秒の間隔で再試行し、1 回の呼び出しは 2 分で打ち切る。失敗した日は 13:00 の Cron が作り直し、記事の保存まで進んで止まった日は総括だけを作り足す。その日の分があれば何もしない。\n\nHTML は Worker のエントリ（Cron 用のラッパーを兼ねる worker.js）が script-src の 'unsafe-inline' を毎リクエストの nonce に置き換え、インラインの JavaScript にだけ同じ nonce を付ける。フィード由来の文字列は必ずテキストとして描画し、生の HTML を差し込む書き方はテストで禁止している。",
+      "Cloudflare Cron Triggers が毎朝6時(JST)に2つのジョブを順に動かす。1つ目が各社 RSS を取得(rss-parser)して Supabase(Postgres)に保存し、2つ目が Gemini で日本語ダイジェストを生成して保存する。無料プランの上限（CPU 10ミリ秒・外部リクエスト50回）は Worker の呼び出しごとにかかるので、ジョブは別々の呼び出しに分けている。arXiv は1日に800件を超えることがあるため、フィードは新しい40件だけを解析し、候補はソースごとに30件までに絞って処理時間を抑える。閲覧時は Next.js が Supabase から取得して配信する。古い記録を消すクリーンアップ用 Cron も備える。Gemini の混雑は 15秒・45秒・135秒の間隔で再試行し、1 回の呼び出しは 2 分で打ち切る。失敗した日は 13:00 の Cron が作り直し、記事の保存まで進んで止まった日は総括だけを作り足す。その日の分があれば何もしない。\n\nHTML は Worker のエントリ（Cron 用のラッパーを兼ねる worker.js）が script-src の 'unsafe-inline' を毎リクエストの nonce に置き換え、インラインの JavaScript にだけ同じ nonce を付ける。フィード由来の文字列は必ずテキストとして描画し、生の HTML を差し込む書き方はテストで禁止している。",
     architecture: {
       layers: [
         { nodes: [{ label: "Cloudflare Cron Triggers", sublabel: "毎朝6時 JST / cleanup", kind: "server" }], connector: "① RSS取得 → Gemini要約" },
@@ -685,8 +685,8 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 95, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 246, measuredAt: "2026-12-22",
-      notes: "カバレッジの数値は vitest の UI テスト 69 件（components・app の .tsx、OG 画像を除く）のもの。lib（RSS の取得・Gemini の要約・候補の選び方・CSP の nonce・Cron の認証など）は Node の test runner で別に 177 件を実行していて、カバレッジは計測していない。テスト件数は両方の合計",
+      tests: 251, measuredAt: "2026-12-23",
+      notes: "カバレッジの数値は vitest の UI テスト 69 件（components・app の .tsx、OG 画像を除く）のもの。lib（RSS の取得・Gemini の要約・候補の選び方・CSP の nonce・Cron の認証など）は Node の test runner で別に 182 件を実行していて、カバレッジは計測していない。テスト件数は両方の合計",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
@@ -865,7 +865,7 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 92, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 514, measuredAt: "2026-12-22",
+      tests: 521, measuredAt: "2026-12-23",
       notes: "CI のカバレッジゲートは src/lib の純ロジック25ファイル(stats / version-status / featured / ogp / settled / security-score / blog の frontmatter・render・feed など)を100%閾値で強制。ブログ記事は content.test.ts が全記事の frontmatter・日付・アプリ id・内部リンク・出典節を検証。UIコンポーネント・app層は対象外",
     },
     securityScores: {
@@ -928,7 +928,7 @@ export const rawProjects: RawProject[] = [
   {
     id: "snippet-sprint",
     name: "Snippet Sprint",
-    description: "実コードのスニペットを1問ずつ打って学ぶプログラミング・タイピングゲーム。TS/JS・Python・Go・Rust・Java・C++・C・Zig・Fortran・C#・Swift・Kotlin・Dart・Scala・Ruby・PHP・SQL・R・Julia・Bash・PowerShell・Perl・Lua・Groovy・Elixir・Haskell・Erlang・OCaml・F#・HTML・CSS の32言語・計665問（基本構文・有名アルゴリズム・記号ドリル）を収録。記号・camelCase・実コードの流れを WebGL のネオンステージで練習し、WPM・正確率・弱点分析を確認。",
+    description: "実コードのスニペットを1問ずつ打って学ぶプログラミング・タイピングゲーム。TS/JS・Python・Go・Rust・Java・C++・C・Zig・Fortran・C#・Swift・Kotlin・Dart・Scala・Ruby・PHP・SQL・R・Julia・Bash・PowerShell・Perl・Lua・Groovy・Elixir・Haskell・Erlang・OCaml・F#・HTML・CSS の32言語・計700問（基本構文・有名アルゴリズム・記号ドリル）を収録。記号・camelCase・実コードの流れを WebGL のネオンステージで練習し、WPM・正確率・弱点分析を確認。",
     trackedPackages: ["three", "vite", "typescript"],
     category: "Game",
     platform: "web",
@@ -973,7 +973,7 @@ export const rawProjects: RawProject[] = [
   {
     id: "css-atelier",
     name: "CSS Atelier",
-    description: "MDN を片手に、解説→CSS記述→自動採点で学ぶインタラクティブ CSS 学習アプリ。Flexbox / Grid から :has()・container queries まで。製図スタジオ風 UI と、ボックスモデル/Flex/Grid を立体表示する 3D 概念ビジュアライザ（Three.js）付き。100トラック287レッスン。メディア/コンテナクエリは二状態（複数ビューポート）で採点。",
+    description: "MDN を片手に、解説→CSS記述→自動採点で学ぶインタラクティブ CSS 学習アプリ。Flexbox / Grid から :has()・container queries まで。製図スタジオ風 UI と、ボックスモデル/Flex/Grid を立体表示する 3D 概念ビジュアライザ（Three.js）付き。106トラック305レッスン。メディア/コンテナクエリは二状態（複数ビューポート）で採点。",
     trackedPackages: ["three", "vite", "typescript"],
     category: "Tool",
     platform: "web",
@@ -995,8 +995,8 @@ export const rawProjects: RawProject[] = [
     },
     emoji: "🎨",
     testCoverage: {
-      statements: 99.7, branches: 97.74, functions: 99.72, lines: 99.85,
-      tests: 3270, measuredAt: "2026-12-22",
+      statements: 99.71, branches: 97.75, functions: 99.74, lines: 99.86,
+      tests: 3509, measuredAt: "2026-12-23",
       notes: "engine(content/validate/tokenize/viz-map/progress)を100%閾値ゲート。ui/sandbox/viz層も96%前後の閾値で計測(数値は全体)。全248レッスンの解答を実ブラウザ(headless Chrome・CDP)で巡回してPASS確認(2026-10-13)。実ブラウザで記録した矩形と computed 値を再生する recorded-snapshots.test.ts で、新規レッスンは starter 不合格・解答合格を固定",
     },
     securityScores: {
@@ -1018,7 +1018,7 @@ export const rawProjects: RawProject[] = [
   {
     id: "glsl-atelier",
     name: "GLSL Atelier",
-    description: "解説→コード記述→自動採点で学ぶインタラクティブ WebGL / Three.js 学習アプリ。GLSL フラグメントシェーダー（座標・図形・色・時間・パターン・簡易ライティング）と Three.js シーン構築（ジオメトリ/マテリアル/ライト/カメラ）を、ライブ描画しながら学ぶ。宇宙天文台風の Shader Lab UI（星雲＋bloom）。54トラック188レッスン（GLSL 27トラック91・Three.js 27トラック97）。シェーダーは描画ピクセルの読み取り、Three.js はシーングラフの走査で採点。",
+    description: "解説→コード記述→自動採点で学ぶインタラクティブ WebGL / Three.js 学習アプリ。GLSL フラグメントシェーダー（座標・図形・色・時間・パターン・簡易ライティング）と Three.js シーン構築（ジオメトリ/マテリアル/ライト/カメラ）を、ライブ描画しながら学ぶ。宇宙天文台風の Shader Lab UI（星雲＋bloom）。60トラック208レッスン（GLSL 30トラック101・Three.js 30トラック107）。シェーダーは描画ピクセルの読み取り、Three.js はシーングラフの走査で採点。",
     trackedPackages: ["three", "vite", "typescript"],
     category: "Tool",
     platform: "web",
@@ -1040,9 +1040,9 @@ export const rawProjects: RawProject[] = [
     },
     emoji: "🌌",
     testCoverage: {
-      statements: 99.55, branches: 98.79, functions: 98.59, lines: 99.78,
-      tests: 1920, measuredAt: "2026-12-22",
-      notes: "engine(content/validate/color/sample/tokenize/progress)を100%閾値ゲート。ui/sandbox層も97%前後の閾値で計測(数値は全体)。全188レッスンの解答が通り初期コードが通らないことを solvable.test.ts(シェーダーはJS移植で採点格子を評価・Three.jsは実threeで実行)で検証し、実ブラウザ(headless Chrome・CDP)でも4種の画面サイズで168/168 PASS(2026-10-13)。サンドボックス隔離（不透明オリジンで親アクセス遮断）も実証",
+      statements: 99.57, branches: 98.8, functions: 98.67, lines: 99.79,
+      tests: 2094, measuredAt: "2026-12-23",
+      notes: "engine(content/validate/color/sample/tokenize/progress)を100%閾値ゲート。ui/sandbox層も97%前後の閾値で計測(数値は全体)。全208レッスンの解答が通り初期コードが通らないことを solvable.test.ts(シェーダーはJS移植で採点格子を評価・Three.jsは実threeで実行)で検証し、実ブラウザ(headless Chrome・CDP)でも4種の画面サイズで168/168 PASS(2026-10-13)。サンドボックス隔離（不透明オリジンで親アクセス遮断）も実証",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,

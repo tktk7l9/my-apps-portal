@@ -27,14 +27,17 @@ export function hasActiveConditions({ category, techs, query }: ListConditions):
 }
 
 export function filterProjects<T extends Project>(projects: T[], conditions: ListConditions): T[] {
-  const q = normalizeForSearch(conditions.query);
+  // Every word has to match, but each may match a different field ("next supabase", "地図 three.js").
+  // NFKC has already turned a full-width space into a plain one
+  const words = normalizeForSearch(conditions.query).split(/\s+/).filter(Boolean);
   return projects.filter((p) => {
     const matchCat = conditions.category === "All" || p.category === conditions.category;
     const matchTech =
       conditions.techs.length === 0 || p.techVersions.some((t) => conditions.techs.includes(t.name));
-    const haystack = [p.name, p.description, ...p.techVersions.map((t) => t.name), ...p.services];
-    const matchQ = !q || haystack.some((text) => normalizeForSearch(text).includes(q));
-    return matchCat && matchTech && matchQ;
+    if (!matchCat || !matchTech) return false;
+    if (words.length === 0) return true;
+    const haystack = [p.name, p.description, ...p.techVersions.map((t) => t.name), ...p.services].map(normalizeForSearch);
+    return words.every((word) => haystack.some((text) => text.includes(word)));
   });
 }
 

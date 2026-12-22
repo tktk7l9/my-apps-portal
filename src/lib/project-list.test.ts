@@ -45,6 +45,13 @@ describe("filterProjects", () => {
     expect(filterProjects(items, { category: "All", techs: [], query: "sky" }).map((p) => p.id)).toEqual(["a"]);
     expect(filterProjects(items, { category: "All", techs: [], query: "zzz" })).toEqual([]);
   });
+
+  it("matches words in any order and across fields, but needs all of them", () => {
+    const search = (query: string) => filterProjects(items, { category: "All", techs: [], query }).map((p) => p.id);
+    expect(search("sky next")).toEqual(["a"]);
+    expect(search("cloudflare　げーむ")).toEqual(["b"]);
+    expect(search("sky zzz")).toEqual([]);
+  });
 });
 
 describe("hasActiveConditions", () => {

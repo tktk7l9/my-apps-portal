@@ -32,6 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title: post.title,
       description: post.summary,
       url,
+      siteName: SITE_NAME,
+      locale: "ja_JP",
       type: "article",
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,

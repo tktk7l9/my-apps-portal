@@ -46,6 +46,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   are `force-static`.
 - `open-next.config.ts` sets `incrementalCache: staticAssetsIncrementalCache` so the Worker can still serve
   prerendered pages that are not in `public/`; without it, statically generated dynamic segments answer 404.
+- Markup rendered by server components is repeated in the RSC payload, one inline script (so one CSP hash) per few KB,
+  and a `_headers` line holds 2,000 characters. Lists on article pages (`RelatedAppList`) are therefore client
+  components fed short props; the build fails when a page needs more hashes than fit.
 - Blog pages link with plain `<a>` (not `next/link`): static assets answer by path, so an RSC prefetch would get HTML.
 - Only facts from public repositories, READMEs, commit messages or `data.ts` go into articles. No personal, family,
   financial, health, employment or client-identifying information; the client project stays anonymised as in `data.ts`.

@@ -51,7 +51,7 @@ export const rawProjects: RawProject[] = [
     id: "service-anatomy",
     name: "Service Anatomy",
     description:
-      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事137本+2サービスを突き合わせる比較解剖50本。技術1,127件・タグ256件・カテゴリ7件の横断ページを含め3,166ページ（sitemapのURL数）を全てビルド時に生成する。",
+      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事138本+2サービスを突き合わせる比較解剖50本。入力した内容がAIの学習に使われるかを48サービスで比べる一覧も持つ。技術1,141件・タグ256件・カテゴリ7件の横断ページを含め3,198ページ（sitemapのURL数）を全てビルド時に生成する。",
     trackedPackages: ["next", "react", "unified"],
     category: "Other",
     platform: "web",
@@ -68,7 +68,7 @@ export const rawProjects: RawProject[] = [
     ogImage: "/og/service-anatomy.webp",
     favicon: "/favicons/service-anatomy.svg",
     technicalOverview:
-      "Next.js 16 (App Router) + React 19。全HTMLルートを全ルートSSG(generateStaticParams + dynamicParams=false)で3,166ページを事前生成し、Cloudflare Workers から配信。Worker には Next のサーバーを入れず OpenNext のルーティング層だけを載せ、起動時に読むスクリプトを 13.9MB から 2.1MB にした（gzip 後 2.2MB → 0.1MB）。サーバーが要るルートが増えたらビルドを失敗させる。CSPはnext.configの静的ヘッダーを基準に、HTMLはWorkerの入口で毎リクエストのnonceへ差し替える（nonceはインラインのJavaScriptだけに付ける）。\n\n記事はcontent/articles/<slug>/{ja,en}.mdのgray-matter frontmatter(解剖スコア・techStack確度3段階・出典)+remark-directive拡張(:::fact/:::guess/:::pull/::scorecard/::techstack)。ディレクティブはマーカーdiv化→純関数split→Reactコンポーネントをinterleave描画(dangerouslySetInnerHTML内にコンポーネントを差し込む問題を回避)。ja/enの言語中立フィールド等価・confirmedへの一次情報URL必須をcontent.test.tsがCI強制。キャンペーンの終了日のように期限のある記述はfrontmatterのexpiresに登録し、期限を過ぎるとnpm run freshnessとテストのtodoに一覧で出る。\n\nヒーローは著作権フリーのシード生成SVG解剖図。エディトリアルデザイン(欧文セリフNewsreader約2KBのみWebフォント・JP明朝はシステム=2026-07-16 の実測で LH perf 72→99)。RSS 2.0/sitemap(hreflang)/BlogPosting JSON-LD/記事別動的OG(スコア入り雑誌表紙風)。",
+      "Next.js 16 (App Router) + React 19。全HTMLルートを全ルートSSG(generateStaticParams + dynamicParams=false)で3,198ページを事前生成し、Cloudflare Workers から配信。Worker には Next のサーバーを入れず OpenNext のルーティング層だけを載せ、起動時に読むスクリプトを 13.9MB から 2.1MB にした（gzip 後 2.2MB → 0.1MB）。サーバーが要るルートが増えたらビルドを失敗させる。CSPはnext.configの静的ヘッダーを基準に、HTMLはWorkerの入口で毎リクエストのnonceへ差し替える（nonceはインラインのJavaScriptだけに付ける）。\n\n記事はcontent/articles/<slug>/{ja,en}.mdのgray-matter frontmatter(解剖スコア・techStack確度3段階・出典)+remark-directive拡張(:::fact/:::guess/:::pull/::scorecard/::techstack)。ディレクティブはマーカーdiv化→純関数split→Reactコンポーネントをinterleave描画(dangerouslySetInnerHTML内にコンポーネントを差し込む問題を回避)。ja/enの言語中立フィールド等価・confirmedへの一次情報URL必須をcontent.test.tsがCI強制。キャンペーンの終了日のように期限のある記述はfrontmatterのexpiresに登録し、期限を過ぎるとnpm run freshnessとテストのtodoに一覧で出る。\n\nヒーローは著作権フリーのシード生成SVG解剖図。エディトリアルデザイン(欧文セリフNewsreader約2KBのみWebフォント・JP明朝はシステム=2026-07-16 の実測で LH perf 72→99)。RSS 2.0/sitemap(hreflang)/BlogPosting JSON-LD/記事別動的OG(スコア入り雑誌表紙風)。",
     architecture: {
       layers: [
         { nodes: [{ label: "ブラウザ", sublabel: "静的HTML中心(クライアントJS最小) / light-dark自動 / 言語切替", kind: "client" }], connector: "HTTPS" },
@@ -82,7 +82,7 @@ export const rawProjects: RawProject[] = [
       "人気サービスを技術・UX・ビジネスの4面から解剖する日本語/英語マガジン。記事の整合性はCIで自動検証する。",
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 3004, measuredAt: "2026-12-22",
+      tests: 3045, measuredAt: "2026-12-23",
       notes: "engine(markdown/articles/tech/seo/feed/format)+i18n層を100%閾値ゲート。content.test.tsが全記事の横断整合性(ja/en言語中立フィールド等価・出典https+閲覧日・スコア0-5/0.5刻み・confirmed技術に一次情報URL必須・h2 4本以上・scorecard/techstack各1回・CJK括弧隣接の強調失敗検出・expiresの形式とja/enの日付一致)をCI強制。記事を追加すると自動でテスト対象に入る",
     },
     securityScores: {
@@ -286,7 +286,7 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 99.43, branches: 93.95, functions: 99.54, lines: 99.95,
-      tests: 628, measuredAt: "2026-12-22",
+      tests: 629, measuredAt: "2026-12-23",
       notes: "純ロジック層(src/lib: 時間スケール/LOD/仮想化/レイアウト/フィルタ/URL状態/検索/和暦/特集 + pipeline/lib: wikitextパーサー/スコアリング/分類/キュレーション/近似重複排除/関連イベント算出/特集ビルド/要約の残骸検出 + worker: R2配信Workerのパス解決/ヘッダー/304・404・405 + scripts/lib: _headers生成/R2差分同期の計画・大量削除の安全弁)を100%閾値ゲート。実ブラウザスモーク120シナリオ(ズーム/詳細/フィルタ/検索ジャンプ/URL復元/モバイル/年代ジャンプ/個別ページ/ズームゲージ/特集一覧・個別・年表連動/ディープリンク)をCI+本番URLでPASS。UI層(コンポーネント/状態/検索Worker/ルート)も計測し到達値-2ptの閾値でゲート(数値は全体)",
     },
     securityScores: {
@@ -1064,7 +1064,7 @@ export const rawProjects: RawProject[] = [
     id: "ai-primer",
     name: "AI Primer",
     description:
-      "AIの用語・歴史・仕組み・使い方を体系的に学べるバイリンガル(日本語/英語)チュートリアル。基礎用語・歴史・LLMの仕組み・主要AI比較（ChatGPT・Claude・Gemini・Grok）・プロンプト術・AIエージェントとツール連携・コーディングAI・生成メディア・AIをもっと理解する・仕事でAIを使う・暮らしでAIを使う・AIと創作・AIと科学・自動運転とロボット・AIとセキュリティ・日本語とAI・現場で働くAI・防災とAI・歴史資料とAI・金融とAI・スポーツとAI・生きものとAI・AIと社会・活用と倫理の24トラック147レッスン。各レッスンに確認クイズと出典リンク、最終確認日バッジ付き。モデルカタログ（16件）・AI年表（177件）・用語集（204語）も収録。レッスンと用語集は日本語・英語で絞り込める。",
+      "AIの用語・歴史・仕組み・使い方を体系的に学べるバイリンガル(日本語/英語)チュートリアル。基礎用語・歴史・LLMの仕組み・主要AI比較（ChatGPT・Claude・Gemini・Grok）・プロンプト術・AIエージェントとツール連携・コーディングAI・生成メディア・AIをもっと理解する・仕事でAIを使う・暮らしでAIを使う・AIと創作・AIと科学・自動運転とロボット・AIとセキュリティ・日本語とAI・現場で働くAI・防災とAI・歴史資料とAI・金融とAI・スポーツとAI・生きものとAI・AIと社会・活用と倫理の24トラック148レッスン。各レッスンに確認クイズと出典リンク、最終確認日バッジ付き。モデルカタログ（16件）・AI年表（177件）・用語集（204語）も収録。レッスンと用語集は日本語・英語で絞り込める。",
     trackedPackages: ["next", "react", "unified"],
     category: "Tool",
     platform: "web",
@@ -1089,8 +1089,8 @@ export const rawProjects: RawProject[] = [
     emoji: "🧭",
     testCoverage: {
       statements: 99.67, branches: 98.85, functions: 100, lines: 100,
-      tests: 1628, measuredAt: "2026-12-22",
-      notes: "engine(content/quiz/progress/freshness/markdown)+i18n+lib層（CSP と nonce の処理）を100%閾値ゲート。content.test.tsが147レッスン+モデル16件+年表177件+用語204語の整合性(id一意・ja/en非空・出典https・lastVerified妥当・日付昇順等)を横断検証。加えてquiz-block中心にUIコンポーネント層のテスト29本(jsdom+testing-library)を追加し、locale-switcherの実装バグ(pathname未検出時のフォールバック不備)を検出・修正。components/app層も95%前後の閾値で計測(数値は全体)。trust-boundary.test.tsx が dangerouslySetInnerHTML を許可リストのファイルに限り、敵対的な入力で生 HTML が出ないことを検証",
+      tests: 1636, measuredAt: "2026-12-23",
+      notes: "engine(content/quiz/progress/freshness/markdown)+i18n+lib層（CSP と nonce の処理）を100%閾値ゲート。content.test.tsが148レッスン+モデル16件+年表177件+用語204語の整合性(id一意・ja/en非空・出典https・lastVerified妥当・日付昇順等)を横断検証。加えてquiz-block中心にUIコンポーネント層のテスト29本(jsdom+testing-library)を追加し、locale-switcherの実装バグ(pathname未検出時のフォールバック不備)を検出・修正。components/app層も95%前後の閾値で計測(数値は全体)。trust-boundary.test.tsx が dangerouslySetInnerHTML を許可リストのファイルに限り、敵対的な入力で生 HTML が出ないことを検証",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,

@@ -16,7 +16,16 @@ export const metadata: Metadata = {
     canonical: absoluteUrl("/blog"),
     types: { "application/rss+xml": absoluteUrl("/blog/feed.xml") },
   },
-  openGraph: { title, description: BLOG_DESCRIPTION, url: absoluteUrl("/blog"), type: "website" },
+  // An openGraph object replaces the layout's as a whole, the root share image included
+  openGraph: {
+    title,
+    description: BLOG_DESCRIPTION,
+    url: absoluteUrl("/blog"),
+    siteName: SITE_NAME,
+    locale: "ja_JP",
+    type: "website",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function BlogIndex() {

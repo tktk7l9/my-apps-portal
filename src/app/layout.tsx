@@ -24,11 +24,9 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
+  // No title or description here: every page inherits this object, so articles shared on X
+  // would show the portfolio's. Left out, Next fills in each page's own
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,

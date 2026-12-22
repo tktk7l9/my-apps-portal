@@ -4,7 +4,8 @@ import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = loadPosts();
-  const newest = posts[0]?.updated ?? posts[0]?.date;
+  // The list also changes when an older article is updated, so posts[0] is not enough
+  const newest = posts.map((post) => post.updated ?? post.date).sort().at(-1);
   return [
     { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1 },
     { url: absoluteUrl("/blog"), lastModified: newest, changeFrequency: "weekly", priority: 0.8 },

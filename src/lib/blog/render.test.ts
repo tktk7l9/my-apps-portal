@@ -7,9 +7,15 @@ describe("renderMarkdown", () => {
       ["## 見出し", "", "| a | b |", "|---|---|", "| 1 | 2 |", "", "```ts", "const x = 1;", "```", "", "### Sub"].join("\n"),
     );
     expect(html).toContain('<h2 id="見出し">見出し</h2>');
-    expect(html).toContain("<table>");
+    expect(html).toContain('<table tabindex="0">');
+    expect(html).toContain('<pre tabindex="0">');
     expect(html).toContain('<code class="language-ts">');
     expect(html).toContain('<h3 id="sub">Sub</h3>');
+  });
+
+  it("turns an empty table header into a plain cell", async () => {
+    const { html } = await renderMarkdown(["|  | 前 | 後 |", "|---|---|---|", "| 速さ | 1 | 2 |"].join("\n"));
+    expect(html).toContain("<td></td>\n<th>前</th>");
   });
 
   it("drops raw HTML, scripts, inline handlers and javascript: links", async () => {

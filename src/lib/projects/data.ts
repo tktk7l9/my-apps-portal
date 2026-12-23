@@ -51,7 +51,7 @@ export const rawProjects: RawProject[] = [
     id: "service-anatomy",
     name: "Service Anatomy",
     description:
-      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事143本+2サービスを突き合わせる比較解剖56本。入力した内容がAIの学習に使われるかを51サービスで比べる一覧も持つ。技術1,164件・タグ256件・カテゴリ7件の横断ページを含め3,266ページ（sitemapのURL数）を全てビルド時に生成する。",
+      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事143本+2サービスを突き合わせる比較解剖60本。入力した内容がAIの学習に使われるかを51サービスで比べる一覧も持つ。技術1,164件・タグ256件・カテゴリ7件の横断ページを含め3,274ページ（sitemapのURL数）を全てビルド時に生成する。",
     trackedPackages: ["astro", "react", "unified"],
     category: "Other",
     platform: "web",
@@ -82,7 +82,7 @@ export const rawProjects: RawProject[] = [
       "人気サービスを技術・UX・ビジネスの4面から解剖する日本語/英語マガジン。記事の整合性はCIで自動検証する。",
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 2945, measuredAt: "2026-12-23",
+      tests: 2986, measuredAt: "2026-12-23",
       notes: "engine(markdown/articles/tech/seo/feed/format)+i18n層を100%閾値ゲート。content.test.tsが全記事の横断整合性(ja/en言語中立フィールド等価・出典https+閲覧日・スコア0-5/0.5刻み・confirmed技術に一次情報URL必須・h2 4本以上・scorecard/techstack各1回・CJK括弧隣接の強調失敗検出・expiresの形式とja/enの日付一致)をCI強制。記事を追加すると自動でテスト対象に入る",
     },
     securityScores: {
@@ -146,7 +146,7 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 100, branches: 99.14, functions: 100, lines: 100,
-      tests: 411, measuredAt: "2026-12-22",
+      tests: 413, measuredAt: "2026-12-23",
       notes: "純ロジック層(astro太陽/月/月相・フィロタキシス/花びら曲面/花瓶プロファイル/花束レイアウト・天気クライアント/WMOマッピング/staleness・シーン状態導出・URLパラメータ)を100%閾値ゲート。天体計算はMeeus例題+JPL Horizons(~0.01°)+USNO輝面比(±5%)で突合。DOM層(src/ui・orchestrator)もjsdomの振る舞いテストで計測し98%前後の閾値でゲート(数値は全体)。WebGL描画層(src/scene)は対象外",
     },
     securityScores: {
@@ -232,7 +232,7 @@ export const rawProjects: RawProject[] = [
     id: "chronoscroll",
     name: "chronoscroll",
     description:
-      "1829〜現在の国内外の歴史ニュース27,442件を、縦の無限スクロール年表で探索できるWebサイト。地図のようにズームすると表示が変わる「セマンティックズーム」で、概観では各時代の重大ニュース（オリジナルSVGピクトグラム114点付き）だけ、拡大すると月・日レベルの細かい出来事まで現れる。クリックで画像・要約・Wikipedia出典リンク・関連するできごとへのリンクを表示（同じ実体を出典に持つイベント同士を自動で結びつけ、10,796件・全体の約39%に付与）。\n\n地域（日本/世界）×8カテゴリのフィルタ、日本語全文検索、和暦併記、ミニマップ、年代ジャンプ、URL共有、ダークモード対応、開閉・出現アニメーション。全27,442件を個別ページとしてprerenderしsitemap配信（ロングテールSEO、関連リンクで内部リンク網も強化）。\n\nさらにアニメ／ブレイクダンス／観葉植物／AI・コンピューティング／宇宙開発／鉄道／映画／日本の災害と防災／オリンピック・パラリンピック／医学と感染症／女性の権利／公害と環境／音楽／航空／憲法と選挙／核兵器と軍縮／金融危機／冷戦／科学の大発見／通信と放送／野球とサッカー／自動車と道路／探検と冒険／文学と出版／建築と都市／人権と公民権／ゲーム／美術と美術館／気象と天気予報史／写真とカメラ／船と海運／教育と学校／万博と博覧会／将棋・囲碁・チェス／競馬／暦と時刻／第一次世界大戦／中東の戦争と和平／原子力発電／格闘技／第二次世界大戦／明治維新／沖縄／火山噴火／日清・日露戦争／アメリカ大統領／ローマ教皇／新型コロナウイルス／皇室／満州事変と二・二六事件／占領下の日本／ロシア・ウクライナ戦争／インドと南アジア／テロ事件／ソビエト連邦の興亡／パソコンとスマートフォン／朝鮮半島／中南米とカリブ海／天文学／考古学と化石／ドイツ／インターネット／舞台芸術／中国／アフリカ／東南アジア／ヨーロッパ統合の特集67本2,024件を、テーマ単位で年代順に通読できる読み物ページとして提供（年表側は?k=<slug>でその特集だけに絞り込める）。年ページに載らないニッチなテーマ史68件はWikipedia出典つきで新規執筆し、素材のある領域は既存イベントの純キュレーションで束ねている。ChatGPT・AlphaGo・DeepSeekショックなど生成AI/テック史も収録し、その系譜を関連リンクで手動接続。",
+      "1829〜現在の国内外の歴史ニュース27,738件を、縦の無限スクロール年表で探索できるWebサイト。地図のようにズームすると表示が変わる「セマンティックズーム」で、概観では各時代の重大ニュース（オリジナルSVGピクトグラム114点付き）だけ、拡大すると月・日レベルの細かい出来事まで現れる。クリックで画像・要約・Wikipedia出典リンク・関連するできごとへのリンクを表示（同じ実体を出典に持つイベント同士を自動で結びつけ、10,909件・全体の約39%に付与）。\n\n地域（日本/世界）×8カテゴリのフィルタ、日本語全文検索、和暦併記、ミニマップ、年代ジャンプ、URL共有、ダークモード対応、開閉・出現アニメーション。全27,738件を個別ページとしてprerenderしsitemap配信（ロングテールSEO、関連リンクで内部リンク網も強化）。\n\nさらにアニメ／ブレイクダンス／観葉植物／AI・コンピューティング／宇宙開発／鉄道／映画／日本の災害と防災／オリンピック・パラリンピック／医学と感染症／女性の権利／公害と環境／音楽／航空／憲法と選挙／核兵器と軍縮／金融危機／冷戦／科学の大発見／通信と放送／野球とサッカー／自動車と道路／探検と冒険／文学と出版／建築と都市／人権と公民権／ゲーム／美術と美術館／気象と天気予報史／写真とカメラ／船と海運／教育と学校／万博と博覧会／将棋・囲碁・チェス／競馬／暦と時刻／第一次世界大戦／中東の戦争と和平／原子力発電／格闘技／第二次世界大戦／明治維新／沖縄／火山噴火／日清・日露戦争／アメリカ大統領／ローマ教皇／新型コロナウイルス／皇室／満州事変と二・二六事件／占領下の日本／ロシア・ウクライナ戦争／インドと南アジア／テロ事件／ソビエト連邦の興亡／パソコンとスマートフォン／朝鮮半島／中南米とカリブ海／天文学／考古学と化石／ドイツ／インターネット／舞台芸術／中国／アフリカ／東南アジア／ヨーロッパ統合／台湾の特集68本2,063件を、テーマ単位で年代順に通読できる読み物ページとして提供（年表側は?k=<slug>でその特集だけに絞り込める）。年ページに載らないニッチなテーマ史74件はWikipedia出典つきで新規執筆し、素材のある領域は既存イベントの純キュレーションで束ねている。ChatGPT・AlphaGo・DeepSeekショックなど生成AI/テック史も収録し、その系譜を関連リンクで手動接続。",
     trackedPackages: ["svelte", "@sveltejs/kit", "vite", "typescript"],
     category: "Tool",
     platform: "web",
@@ -246,7 +246,7 @@ export const rawProjects: RawProject[] = [
     favicon: "/favicons/chronoscroll.svg",
     emoji: "⌛",
     technicalOverview:
-      "Svelte 5 (runes) + SvelteKit + adapter-static。\n\nデータはビルド時パイプラインが ja.wikipedia「YYYY年」+「YYYY年の日本」の2シリーズ・計318頁の「できごと」をパースし、max(Wikidata sitelinks, jaページビュー/10)×IDF減衰×地名減衰→十年内パーセンタイル正規化で注目度をスコアリング（ja版の記事分割でsitelinksが過小になる問題をページビュー併用で補正）。2シリーズ間の近似重複は文字bigram Jaccard＋内部リンク実体の重なりガード付きcontainment判定（union-findで推移的クラスタ化）で261件を自動集約——「同日に成立した別々の法律」のような定型文パターンでの誤統合を防ぎつつ表現違いの同一ニュースを1件に。関連イベントは各イベントの出典URLからWikipedia記事の正規タイトルを復元し、同じ実体を出典に持つイベント同士を自動で結びつける（地名的記事は除外し誤結合を防止）ことで実現、curated側でもrelatedIdsによる手動指定で補強可能（AI・テック史41件はChatGPT⇄GPT-3/4/Transformer論文等の系譜を手動接続）。生成27,442件は overview+可変チャンク（十年、過密な十年は5年分割）の静的JSONとしてコミットし可視範囲を遅延ロード。\n\n年表はネイティブスクロール+高さスペーサーの仮想化で、LOD閾値（表示密度一定・フィルタ選択率で補正）+ピクセル密度cap+カード衝突回避レイアウトを純関数で実装。概観〜十年ズームはimportanceThresholdがoverview.jsonのカットオフを上回りチャンクデータが画面に一切寄与しないと判明したため、必要になるまでチャンクのフェッチ自体を止める最適化も実施（初期表示のチャンクフェッチを実測0件に）。検索は文字bigramの転置索引（順位はBM25+）を自作し、Web Workerで遅延構築する。2026-12-22 に MiniSearch から置き換え、結果と並び順を変えずに最初の検索を約3.1秒から約0.2秒にした（ローカルの Chromium で計測）。\n\n編集層はYAMLキュレーション1,004件（トップ423件を人手レビュー: 要約リライト・SVG割当・関連リンク手動指定・非イベント行の除外、SVG114点はcurrentColorでテーマ・カテゴリ色に自動追従する統一線画スプライト）。要約に残ったパーサの残骸（日付の断片・{{Cite の切れ端・参照書きなど）は pipeline/lib/residue.ts が種類ごとに数え、コミット済みデータの件数が上限（RESIDUE_CEILING）を超えると CI が落ちる。年ページの行のうちイベントでないものは content/curated/suppress.yaml に理由つきで書き、全出力から取り除く。初期に作った特集32本は2026-10-13に、日付だけでなく文言も主題のWikipedia記事と照らして見直した（968件を確認し、128件を直して26件を外した。理由は各特集のYAMLの冒頭に記録）。特集はcontent/collections/<slug>.yamlの1ファイル1本で、entriesを既存のCuratedEntryと同型にしてcurated層と同じ経路に流すのが設計の芯——既存イベントの参照・部分上書きに加えて新規イベント生成・近似重複除去からのid保護・relatedIds手動指定が新規実装なしで効く。配信はbooks.yamlの前例に倣い一覧メタ+id→slug逆引きのcollections.json(6KB)と収録イベント本体つきの個別JSONの2系統で、本体を詰めたことで年表の?k=絞り込みがチャンクを1つも読まずに全件描画できる。特集の絞り込み中はLODを外す必要がある（収録イベントは本編を汚さないようimportanceを40〜60に振ってあり、フィルタ選択率で補正しても閾値86に負けて全件消えるため）。\n\n全イベントをcsr=falseの純静的HTMLとしてprerender（+sitemap.xml、前後ナビ・関連リンクで内部リンク網を強化）。ダイアログ開閉・カード出現・ズームゲージ等はtransform/opacityのみのcompositorアニメーションでprefers-reduced-motion尊重。厳格CSPとSvelteKitの両立は、起動インラインスクリプトのpost-build外部化+ルートアナウンサーstyle属性のsha256ハッシュ許可で実現。特集ページと一覧はcsr=falseのJSなし静的HTML（mobile Lighthouse 99〜100）。\n\nCIは本番同等CSPヘッダー配信での実ブラウザスモーク120シナリオ（280〜1280pxの横あふれ検証を含む）付き。データは月次cronのGitHub ActionsがPRを自動作成して更新。\n\n配信はCloudflare Workers。無料枠の静的アセット上限（20,000ファイル）を超えるため、イベント個別ページ27,442本のprerender済みHTMLだけをR2に置き、Workerが/e/*を先に受けてR2から返すハイブリッド構成（残りは静的アセット）。ビルド後にbuild/eを分離し、S3互換APIでsha256のmanifestと突き合わせて差分だけ同期する（非productionブランチのプレビュービルドでは同期をスキップ、空ビルドでの全削除は安全弁で停止）。",
+      "Svelte 5 (runes) + SvelteKit + adapter-static。\n\nデータはビルド時パイプラインが ja.wikipedia「YYYY年」+「YYYY年の日本」の2シリーズ・計318頁の「できごと」をパースし、max(Wikidata sitelinks, jaページビュー/10)×IDF減衰×地名減衰→十年内パーセンタイル正規化で注目度をスコアリング（ja版の記事分割でsitelinksが過小になる問題をページビュー併用で補正）。2シリーズ間の近似重複は文字bigram Jaccard＋内部リンク実体の重なりガード付きcontainment判定（union-findで推移的クラスタ化）で261件を自動集約——「同日に成立した別々の法律」のような定型文パターンでの誤統合を防ぎつつ表現違いの同一ニュースを1件に。関連イベントは各イベントの出典URLからWikipedia記事の正規タイトルを復元し、同じ実体を出典に持つイベント同士を自動で結びつける（地名的記事は除外し誤結合を防止）ことで実現、curated側でもrelatedIdsによる手動指定で補強可能（AI・テック史41件はChatGPT⇄GPT-3/4/Transformer論文等の系譜を手動接続）。生成27,738件は overview+可変チャンク（十年、過密な十年は5年分割）の静的JSONとしてコミットし可視範囲を遅延ロード。\n\n年表はネイティブスクロール+高さスペーサーの仮想化で、LOD閾値（表示密度一定・フィルタ選択率で補正）+ピクセル密度cap+カード衝突回避レイアウトを純関数で実装。概観〜十年ズームはimportanceThresholdがoverview.jsonのカットオフを上回りチャンクデータが画面に一切寄与しないと判明したため、必要になるまでチャンクのフェッチ自体を止める最適化も実施（初期表示のチャンクフェッチを実測0件に）。検索は文字bigramの転置索引（順位はBM25+）を自作し、Web Workerで遅延構築する。2026-12-22 に MiniSearch から置き換え、結果と並び順を変えずに最初の検索を約3.1秒から約0.2秒にした（ローカルの Chromium で計測）。\n\n編集層はYAMLキュレーション1,004件（トップ423件を人手レビュー: 要約リライト・SVG割当・関連リンク手動指定・非イベント行の除外、SVG114点はcurrentColorでテーマ・カテゴリ色に自動追従する統一線画スプライト）。要約に残ったパーサの残骸（日付の断片・{{Cite の切れ端・参照書きなど）は pipeline/lib/residue.ts が種類ごとに数え、コミット済みデータの件数が上限（RESIDUE_CEILING）を超えると CI が落ちる。年ページの行のうちイベントでないものは content/curated/suppress.yaml に理由つきで書き、全出力から取り除く。初期に作った特集32本は2026-10-13に、日付だけでなく文言も主題のWikipedia記事と照らして見直した（968件を確認し、128件を直して26件を外した。理由は各特集のYAMLの冒頭に記録）。特集はcontent/collections/<slug>.yamlの1ファイル1本で、entriesを既存のCuratedEntryと同型にしてcurated層と同じ経路に流すのが設計の芯——既存イベントの参照・部分上書きに加えて新規イベント生成・近似重複除去からのid保護・relatedIds手動指定が新規実装なしで効く。配信はbooks.yamlの前例に倣い一覧メタ+id→slug逆引きのcollections.json(6KB)と収録イベント本体つきの個別JSONの2系統で、本体を詰めたことで年表の?k=絞り込みがチャンクを1つも読まずに全件描画できる。特集の絞り込み中はLODを外す必要がある（収録イベントは本編を汚さないようimportanceを40〜60に振ってあり、フィルタ選択率で補正しても閾値86に負けて全件消えるため）。\n\n全イベントをcsr=falseの純静的HTMLとしてprerender（+sitemap.xml、前後ナビ・関連リンクで内部リンク網を強化）。ダイアログ開閉・カード出現・ズームゲージ等はtransform/opacityのみのcompositorアニメーションでprefers-reduced-motion尊重。厳格CSPとSvelteKitの両立は、起動インラインスクリプトのpost-build外部化+ルートアナウンサーstyle属性のsha256ハッシュ許可で実現。特集ページと一覧はcsr=falseのJSなし静的HTML（mobile Lighthouse 99〜100）。\n\nCIは本番同等CSPヘッダー配信での実ブラウザスモーク120シナリオ（280〜1280pxの横あふれ検証を含む）付き。データは月次cronのGitHub ActionsがPRを自動作成して更新。\n\n配信はCloudflare Workers。無料枠の静的アセット上限（20,000ファイル）を超えるため、イベント個別ページ27,442本のprerender済みHTMLだけをR2に置き、Workerが/e/*を先に受けてR2から返すハイブリッド構成（残りは静的アセット）。ビルド後にbuild/eを分離し、S3互換APIでsha256のmanifestと突き合わせて差分だけ同期する（非productionブランチのプレビュービルドでは同期をスキップ、空ビルドでの全削除は安全弁で停止）。",
     architecture: {
       layers: [
         {
@@ -263,7 +263,7 @@ export const rawProjects: RawProject[] = [
           nodes: [
             {
               label: "SvelteKit static · Cloudflare Workers",
-              sublabel: "厳格CSP / 27,442件を28チャンク配信 / /e/* は Worker が R2 から返す",
+              sublabel: "厳格CSP / 27,738件を28チャンク配信 / /e/* は Worker が R2 から返す",
               kind: "edge",
             },
             {
@@ -285,8 +285,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 99.43, branches: 93.95, functions: 99.54, lines: 99.95,
-      tests: 629, measuredAt: "2026-12-23",
+      statements: 99.43, branches: 94.07, functions: 99.54, lines: 99.95,
+      tests: 638, measuredAt: "2026-12-23",
       notes: "純ロジック層(src/lib: 時間スケール/LOD/仮想化/レイアウト/フィルタ/URL状態/検索/和暦/特集 + pipeline/lib: wikitextパーサー/スコアリング/分類/キュレーション/近似重複排除/関連イベント算出/特集ビルド/要約の残骸検出 + worker: R2配信Workerのパス解決/ヘッダー/304・404・405 + scripts/lib: _headers生成/R2差分同期の計画・大量削除の安全弁)を100%閾値ゲート。実ブラウザスモーク120シナリオ(ズーム/詳細/フィルタ/検索ジャンプ/URL復元/モバイル/年代ジャンプ/個別ページ/ズームゲージ/特集一覧・個別・年表連動/ディープリンク)をCI+本番URLでPASS。UI層(コンポーネント/状態/検索Worker/ルート)も計測し到達値-2ptの閾値でゲート(数値は全体)",
     },
     securityScores: {
@@ -359,8 +359,8 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 2119, measuredAt: "2026-12-22",
-      notes: "src/lib（純粋関数）を 100% ゲート（数値は src/lib）。lib テスト 1366 に加え、実 D1 に対する server テスト 368・UI テスト 292（UI 層は statements 93.95%）・scripts テスト 93",
+      tests: 2149, measuredAt: "2026-12-23",
+      notes: "src/lib（純粋関数）を 100% ゲート（数値は src/lib）。lib テスト 1387 に加え、実 D1 に対する server テスト 376・UI テスト 293（UI 層は statements 93.95%）・scripts テスト 93",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
@@ -427,8 +427,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 99.26, branches: 97.43, functions: 99.57, lines: 99.67,
-      tests: 771, measuredAt: "2026-12-22",
+      statements: 99.26, branches: 97.45, functions: 99.58, lines: 99.67,
+      tests: 781, measuredAt: "2026-12-23",
       notes: "純ロジック層(天体計算・ドメイン・YouTube APIクライアント・生存更新アルゴリズム・休憩モードの行き先選定・ピン描画)を100%閾値ゲート。配信タイトルによるカメラ識別は、同一チャンネル内の紛らわしいタイトル群で取り違えないことを検証。昼夜判定は6都市の現地時計と突合、クォータ会計は予算切れの打ち切りと失敗時の計上まで検証。app/api/ui層も閾値付きで計測(数値は全体)。Leaflet/MapLibreの描画層(map.ts/globe.ts)は対象外",
     },
     securityScores: {
@@ -492,7 +492,7 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 98.85, branches: 95.76, functions: 98.91, lines: 99.18,
-      tests: 493, measuredAt: "2026-12-22",
+      tests: 495, measuredAt: "2026-12-23",
       notes: "純ロジック層(astro/state/i18n/測地/AR姿勢・投影/朔望ソルバー/偏角/TZ推定/日射sunsim一式+室内床パッチ幾何)を100%閾値ゲート。天体計算はJPL Horizons(0.002°一致)・USNO(出没±75s・朔望±10分)・極夜白夜/月の出なし日エッジ込みで突合。日射はpvlib-python生成fixtureと0.1%突合+物理不変量(冬至南面>夏至南面・冬至の床侵入深さ>夏至等)。UI層(app/main/ui/views)も96%前後の閾値で計測(数値は全体)",
     },
     securityScores: {
@@ -546,8 +546,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 98.24, branches: 94.67, functions: 96.76, lines: 98.82,
-      tests: 426, measuredAt: "2026-12-22",
+      statements: 98.3, branches: 94.8, functions: 96.9, lines: 98.86,
+      tests: 439, measuredAt: "2026-12-23",
       notes: "lib層(aggregate/csv/domain/export/utils)を100%閾値ゲート。UI層(components/app)も閾値付きで計測(数値は全体)。supabase.ts(ネットワーク)とpdfText.tsは対象外",
     },
     securityScores: {
@@ -637,7 +637,7 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 97, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 98.9, branches: 93.71, functions: 99.35, lines: 99.52,
-      tests: 561, measuredAt: "2026-12-22",
+      tests: 562, measuredAt: "2026-12-23",
       notes: "lib 配下は lib/housing が 99.25%、ほかは 100% / 全体 98.9%（statements）。Select/Dialog/Input/各 step interaction と、/simulator の遅延読み込み・事前生成 HTML まで網羅",
     },
     securityScores: {
@@ -726,8 +726,8 @@ export const rawProjects: RawProject[] = [
     emoji: "🤸",
     lighthouseScores: { performance: 100, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
-      statements: 99.77, branches: 98.81, functions: 100, lines: 99.87,
-      tests: 1908, measuredAt: "2026-12-22",
+      statements: 99.78, branches: 98.87, functions: 100, lines: 99.87,
+      tests: 1919, measuredAt: "2026-12-23",
       notes: "src/ui・src/state・src/lib・main.ts と技のデータ（catalog/authoring/rig）を閾値つきで計測（Three.js の描画層は WebGL が要るため対象外）。plausibility.test.ts・takeoff.test.ts などが全技の動き（床を貫かない・踏切足と着地足・股関節の可動域・接触のキーポイントと実際の接地の時刻・接地した手足の滑り・終わりの姿勢・踏切前の身体の回転）と、技ごとの契約（回転量・手をつく順番）を数値で検査",
     },
     securityScores: {
@@ -772,7 +772,7 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 97, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 98.9, branches: 95.83, functions: 100, lines: 99.26,
-      tests: 218, measuredAt: "2026-12-22",
+      tests: 219, measuredAt: "2026-12-23",
       notes: "UI層（components・App Router のページ）と i18n・lib を計測し、components と app には実測の2ポイント下の閾値（OG 画像は対象外）。trust-boundary.test.tsx が dangerouslySetInnerHTML を許可リストのファイル（JSON-LD のみ）に限り、worker-entry.test.ts と open-next-config.test.ts が Worker の入口とキャッシュの設定を固定",
     },
     securityScores: {
@@ -817,7 +817,7 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 96, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 98.93, branches: 97.8, functions: 100, lines: 100,
-      tests: 152, measuredAt: "2026-12-22",
+      tests: 153, measuredAt: "2026-12-23",
       notes: "src 配下を OG 画像を除いてすべて計測し、閾値は lines 98 / statements 96 / functions 98 / branches 93。csp-nonce.test.ts・worker-entry.test.ts・raw-html.test.ts が nonce の付け方・Worker の入口・生 HTML の出口を固定",
     },
     securityScores: {
@@ -865,7 +865,7 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 92, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 521, measuredAt: "2026-12-23",
+      tests: 530, measuredAt: "2026-12-23",
       notes: "CI のカバレッジゲートは src/lib の純ロジック25ファイル(stats / version-status / featured / ogp / settled / security-score / blog の frontmatter・render・feed など)を100%閾値で強制。ブログ記事は content.test.ts が全記事の frontmatter・日付・アプリ id・内部リンク・出典節を検証。UIコンポーネント・app層は対象外",
     },
     securityScores: {
@@ -879,7 +879,7 @@ export const rawProjects: RawProject[] = [
   {
     id: "acro-finder",
     name: "ACRO/FINDER",
-    description: "トリッキング・パルクールなどアクロバットを練習できる施設を地図とリストで検索。営業時間・器具・レッスン・現在地からの距離を確認できる。全国46都道府県の施設248件と大会・ジャム等のイベント40件を収録し、都道府県別ページを含む299ページをsitemapで配信。",
+    description: "トリッキング・パルクールなどアクロバットを練習できる施設を地図とリストで検索。営業時間・器具・レッスン・現在地からの距離を確認できる。全国46都道府県の施設251件と大会・ジャム等のイベント40件を収録し、都道府県別ページを含む302ページをsitemapで配信。",
     trackedPackages: ["next", "react", "typescript"],
     category: "Tool",
     platform: "web",
@@ -909,8 +909,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 98.94, branches: 97.07, functions: 99.1, lines: 99.64,
-      tests: 457, measuredAt: "2026-12-22",
+      statements: 98.95, branches: 97.09, functions: 99.1, lines: 99.64,
+      tests: 464, measuredAt: "2026-12-23",
       notes: "計測対象は lib層 + コンポーネント + app(地図ライブラリ依存の InteractiveMap を除く)。全体に閾値ゲート(lines 97 / statements 96 / functions 96 / branches 94)を設定",
     },
     securityScores: {
@@ -922,7 +922,7 @@ export const rawProjects: RawProject[] = [
     securityHeaders: {
       grade: "A+", score: 125, passed: 12, total: 12, measuredAt: "2026-10-27",
       notes:
-        "Mozilla Observatory v2（2026-10-13 に本番URLで再計測。2026-10-06 に B 75 から改善）。全12項目合格で減点なし。ページはビルド時に書き出して Workers の静的アセット（Worker を通さない）で配信し、script-src は 'unsafe-inline' の代わりにページごとのインラインスクリプトの sha256 を列挙する（トップ・一覧・都道府県別は _headers のページ別ルール、施設ページ248件は _headers の上限に収まらないため各 HTML の <meta http-equiv> で付与）。ビーコンはハイドレーション後に追加するので HTML に SRI の無い外部スクリプトは無い（beacon.min.js は Cloudflare が同じ URL のまま差し替えるので integrity は固定しない）。残る緩和は style-src の 'unsafe-inline'（Leaflet のタイル配置用・Observatory は減点しない）と、Worker が返す応答（問い合わせの Server Action を受ける /owners と 404）の script-src が 'unsafe-inline' のままな点",
+        "Mozilla Observatory v2（2026-10-13 に本番URLで再計測。2026-10-06 に B 75 から改善）。全12項目合格で減点なし。ページはビルド時に書き出して Workers の静的アセット（Worker を通さない）で配信し、script-src は 'unsafe-inline' の代わりにページごとのインラインスクリプトの sha256 を列挙する（トップ・一覧・都道府県別は _headers のページ別ルール、施設ページ251件は _headers の上限に収まらないため各 HTML の <meta http-equiv> で付与）。ビーコンはハイドレーション後に追加するので HTML に SRI の無い外部スクリプトは無い（beacon.min.js は Cloudflare が同じ URL のまま差し替えるので integrity は固定しない）。残る緩和は style-src の 'unsafe-inline'（Leaflet のタイル配置用・Observatory は減点しない）と、Worker が返す応答（問い合わせの Server Action を受ける /owners と 404）の script-src が 'unsafe-inline' のままな点",
     },
   },
   {
@@ -955,7 +955,7 @@ export const rawProjects: RawProject[] = [
     },
     testCoverage: {
       statements: 99.52, branches: 97.63, functions: 100, lines: 99.88,
-      tests: 268, measuredAt: "2026-12-22",
+      tests: 270, measuredAt: "2026-12-23",
       notes: "engine(純ロジック)を100%閾値ゲート。ui/input/modes/audio層も96〜98%の閾値で計測(数値は全体)。描画(render)層は対象外",
     },
     securityScores: {
@@ -996,7 +996,7 @@ export const rawProjects: RawProject[] = [
     emoji: "🎨",
     testCoverage: {
       statements: 99.71, branches: 97.75, functions: 99.74, lines: 99.86,
-      tests: 3509, measuredAt: "2026-12-23",
+      tests: 3511, measuredAt: "2026-12-23",
       notes: "engine(content/validate/tokenize/viz-map/progress)を100%閾値ゲート。ui/sandbox/viz層も96%前後の閾値で計測(数値は全体)。全248レッスンの解答を実ブラウザ(headless Chrome・CDP)で巡回してPASS確認(2026-10-13)。実ブラウザで記録した矩形と computed 値を再生する recorded-snapshots.test.ts で、新規レッスンは starter 不合格・解答合格を固定",
     },
     securityScores: {
@@ -1041,7 +1041,7 @@ export const rawProjects: RawProject[] = [
     emoji: "🌌",
     testCoverage: {
       statements: 99.57, branches: 98.8, functions: 98.67, lines: 99.79,
-      tests: 2094, measuredAt: "2026-12-23",
+      tests: 2096, measuredAt: "2026-12-23",
       notes: "engine(content/validate/color/sample/tokenize/progress)を100%閾値ゲート。ui/sandbox層も97%前後の閾値で計測(数値は全体)。全208レッスンの解答が通り初期コードが通らないことを solvable.test.ts(シェーダーはJS移植で採点格子を評価・Three.jsは実threeで実行)で検証し、実ブラウザ(headless Chrome・CDP)でも4種の画面サイズで168/168 PASS(2026-10-13)。サンドボックス隔離（不透明オリジンで親アクセス遮断）も実証",
     },
     securityScores: {

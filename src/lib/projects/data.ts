@@ -51,7 +51,7 @@ export const rawProjects: RawProject[] = [
     id: "service-anatomy",
     name: "Service Anatomy",
     description:
-      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事144本+2サービスを突き合わせる比較解剖64本。入力した内容がAIの学習に使われるかを52サービスで比べる一覧も持つ。技術1,165件・タグ256件・カテゴリ7件の横断ページを含め3,286ページ（sitemapのURL数）を全てビルド時に生成する。",
+      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事157本+2サービスを突き合わせる比較解剖66本。記事のデータから、入力した内容がAIの学習に使われるか（62サービス）、2025年以降に公表された情報の漏えい（50サービス）、発表済みの値上げや規約の変更（31サービス・カレンダーに登録できる）の3つの一覧を作る。技術1,215件・タグ268件・カテゴリ7件の横断ページを含め3,444ページ（sitemapのURL数）を全てビルド時に生成する。",
     trackedPackages: ["astro", "react", "unified"],
     category: "Other",
     platform: "web",
@@ -82,7 +82,7 @@ export const rawProjects: RawProject[] = [
       "人気サービスを技術・UX・ビジネスの4面から解剖する日本語/英語マガジン。記事の整合性はCIで自動検証する。",
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 3451, measuredAt: "2026-12-23",
+      tests: 3925, measuredAt: "2026-12-23",
       notes: "engine(markdown/articles/tech/seo/feed/format)+i18n層を100%閾値ゲート。content.test.tsが全記事の横断整合性(ja/en言語中立フィールド等価・出典https+閲覧日・スコア0-5/0.5刻み・confirmed技術に一次情報URL必須・h2 4本以上・scorecard/techstack各1回・CJK括弧隣接の強調失敗検出・expiresの形式とja/enの日付一致)をCI強制。記事を追加すると自動でテスト対象に入る",
     },
     securityScores: {
@@ -105,13 +105,13 @@ export const rawProjects: RawProject[] = [
     id: "lumen-bloom",
     name: "Lumen Bloom",
     description:
-      "現在地の太陽・月の位置と天気をリアルタイムに映す、常時起動できる3Dウォールペーパー。\n\n部屋の隅の花瓶には週替わりでその季節の花や枝物（ひまわり・チューリップ・コスモス・キバナコスモス・アネモネ・ガーベラ・マーガレット・ノコンギク・ポピー・桔梗・芍薬・牡丹・ダリア・マム・小菊・カーネーション・バラ・トルコキキョウ・ラナンキュラス・紫陽花・アナベル・水仙・ラッパ水仙・ムスカリ・ヒヤシンス・ユリ・スカシユリ・アマリリス・ラベンダー・かすみ草・オミナエシ・リンドウ・カラー・アヤメ・花菖蒲・彼岸花・ネリネ・ススキ・クリスマスローズ・クレマチス・秋明菊・ツワブキ・菜の花・アリウム・朝顔・グラジオラス・ホオズキ・吾亦紅・梅・白梅・蝋梅・桃・桜・ミモザ・白木蓮・藤・ハナミズキ・椿・山茶花・クチナシ・金木犀・紫式部・紅葉・南天・ドウダンツツジ・ユーカリ・松の全67種を月ごとに8候補ずつ週替わりで入れ替え（同じ花は2週続かない）、花に合わせて透明/ロゼ/コバルト/スモークガラス・白磁/青磁/黒陶/テラコッタの陶器・真鍮の花瓶も変化、南半球は季節6ヶ月シフト）が生けられ、窓格子越しの実太陽光が桟の影ごと床と壁に落ち、夜は月齢に応じた月明かり。\n\n天気（晴れ/曇り/霧/雨/雪/雷雨）は空の色・霧・雨雪パーティクル・稲光・床の積雪・氷点下のガラスの曇りとして反映され、時刻・天気・今週の花・月相のHUDと画面スリープ防止（Wake Lock）で置き時計のようにも使える。URLパラメータで任意の場所・時刻・アレンジを固定して共有可能。",
+      "現在地の太陽・月の位置と天気をリアルタイムに映す、常時起動できる3Dウォールペーパー。\n\n部屋の隅の花瓶には週替わりでその季節の花や枝物（ひまわり・チューリップ・コスモス・キバナコスモス・アネモネ・ガーベラ・マーガレット・ノコンギク・ポピー・桔梗・芍薬・牡丹・ダリア・マム・小菊・カーネーション・バラ・トルコキキョウ・ラナンキュラス・紫陽花・アナベル・水仙・ラッパ水仙・ムスカリ・ヒヤシンス・ユリ・スカシユリ・アマリリス・ラベンダー・かすみ草・オミナエシ・リンドウ・カラー・アヤメ・花菖蒲・彼岸花・ネリネ・ススキ・クリスマスローズ・クレマチス・秋明菊・ツワブキ・菜の花・アリウム・朝顔・グラジオラス・ホオズキ・吾亦紅・梅・白梅・蝋梅・桃・桜・ミモザ・白木蓮・藤・ハナミズキ・椿・山茶花・クチナシ・金木犀・紫式部・紅葉・南天・ドウダンツツジ・ユーカリ・松の全67種を月ごとに8候補ずつ週替わりで入れ替え（同じ花は2週続かない）、花に合わせて透明/ロゼ/コバルト/スモークガラス・白磁/青磁/黒陶/テラコッタの陶器・真鍮の花瓶も変化、南半球は季節6ヶ月シフト）が生けられ、窓格子越しの実太陽光が桟の影ごと床と壁に落ち、夜は月齢に応じた月明かり。\n\n天気（晴れ/曇り/霧/雨/雪/雷雨）は空の色・霧・雨雪パーティクル・稲光・床の積雪・氷点下のガラスの曇りとして反映され、時刻・天気・今週の花・月相のHUDと画面スリープ防止（Wake Lock）で置き時計のようにも使える。URLパラメータで任意の場所・時刻・アレンジを固定して共有可能。「花の図鑑」では67種を咲く月ごとに眺め、好きな花をいつでも飾れる。「花の図鑑」では67種を咲く月ごとに眺め、好きな花をいつでも飾れる。",
     trackedPackages: ["vite", "typescript", "three"],
     category: "Tool",
     platform: "web",
     services: ["Cloudflare Workers"],
     createdAt: "2026-07-14",
-    updatedAt: "2026-11-02",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/lumen-bloom",
     githubVisibility: "public",
     ogImage: "/og/lumen-bloom.png",
@@ -145,8 +145,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 100, branches: 99.14, functions: 100, lines: 100,
-      tests: 413, measuredAt: "2026-12-23",
+      statements: 100, branches: 99.19, functions: 100, lines: 100,
+      tests: 425, measuredAt: "2026-12-23",
       notes: "純ロジック層(astro太陽/月/月相・フィロタキシス/花びら曲面/花瓶プロファイル/花束レイアウト・天気クライアント/WMOマッピング/staleness・シーン状態導出・URLパラメータ)を100%閾値ゲート。天体計算はMeeus例題+JPL Horizons(~0.01°)+USNO輝面比(±5%)で突合。DOM層(src/ui・orchestrator)もjsdomの振る舞いテストで計測し98%前後の閾値でゲート(数値は全体)。WebGL描画層(src/scene)は対象外",
     },
     securityScores: {
@@ -374,13 +374,13 @@ export const rawProjects: RawProject[] = [
     highlight:
       "世界93の国と地域・3,602地点のライブカメラを地図と地球儀で覗く。生存確認はCronが自動で追う。",
     description:
-      "世界93の国と地域・3,602地点のYouTubeライブカメラを地図から選んで覗くアプリ。平面図と地球儀を切り替えられ、どちらにも太陽位置から求めた昼夜の境界(ターミネータ)が引いてあるので「いま夜の場所だけ」で絞り込める。選んだ場所は現地時刻・現在の天気・視聴者数つきで表示され、最大4枚を2×2で同時に眺められる。配信中を視聴の多い順に一覧することもできる。仕事の合間向けに休憩モード(3/5/10分)があり、行き先はアプリが「見る人と逆の時間帯」から選ぶ。ライブ配信は終わり videoId も変わるため、カメラの定義(静的)と生存状態(動的)を分離し、Cloudflare Worker の Cron が YouTube Data API で生存を追い続ける。日本語/英語対応。",
+      "世界93の国と地域・3,602地点のYouTubeライブカメラを地図から選んで覗くアプリ。平面図と地球儀を切り替えられ、どちらにも太陽位置から求めた昼夜の境界(ターミネータ)が引いてあるので「いま夜の場所だけ」「日の出・日の入りが近い場所だけ」で絞り込める。選んだ場所は現地時刻・次の日の出と日の入り・現在の天気・視聴者数つきで表示され、最大4枚を2×2で同時に眺められる。配信中を視聴の多い順に一覧することもできる。仕事の合間向けに休憩モード(3/5/10分)があり、行き先はアプリが「見る人と逆の時間帯」から選ぶ。ライブ配信は終わり videoId も変わるため、カメラの定義(静的)と生存状態(動的)を分離し、Cloudflare Worker の Cron が YouTube Data API で生存を追い続ける。日本語/英語対応。",
     trackedPackages: ["vite", "typescript", "leaflet", "maplibre-gl", "effect"],
     category: "Tool",
     platform: "web",
     services: ["Cloudflare Workers", "Cloudflare KV", "YouTube Data API", "Open-Meteo"],
     createdAt: "2026-08-18",
-    updatedAt: "2026-11-03",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/somewhere-now",
     githubVisibility: "public",
     liveUrl: "https://somewhere-now.saitotakuya0719.workers.dev",
@@ -427,8 +427,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 99.26, branches: 97.45, functions: 99.58, lines: 99.67,
-      tests: 781, measuredAt: "2026-12-23",
+      statements: 99.27, branches: 97.51, functions: 99.58, lines: 99.67,
+      tests: 792, measuredAt: "2026-12-23",
       notes: "純ロジック層(天体計算・ドメイン・YouTube APIクライアント・生存更新アルゴリズム・休憩モードの行き先選定・ピン描画)を100%閾値ゲート。配信タイトルによるカメラ識別は、同一チャンネル内の紛らわしいタイトル群で取り違えないことを検証。昼夜判定は6都市の現地時計と突合、クォータ会計は予算切れの打ち切りと失敗時の計上まで検証。app/api/ui層も閾値付きで計測(数値は全体)。Leaflet/MapLibreの描画層(map.ts/globe.ts)は対象外",
     },
     securityScores: {
@@ -447,13 +447,13 @@ export const rawProjects: RawProject[] = [
     id: "skydial",
     name: "Skydial",
     description:
-      "太陽と月の位置・日の出日没・薄明・ゴールデンアワー・月齢を、3Dドーム/地図/ARで確認できるトラッカーPWA。ドーム内では自宅の寸法・屋根・窓・隣家をパラメトリックに入力し、影の落ち方と窓ごとの日射取得熱量(kWh)を晴天モデルで可視化。屋根を半透明にしたカットアウェイで、室内のどこまで日射が届くか(床の日向パッチ・侵入距離・照射面積)も3D表示(パッシブデザイン検討向け)。日時スクラバーで過去未来の空を探索でき、状態はURLで共有可能。日本語/英語対応。",
+      "太陽と月の位置・日の出日没・薄明・ゴールデンアワー・月齢を、3Dドーム/地図/ARで確認できるトラッカーPWA。選んだ場所から次に見える日食と月食の時刻も出す。選んだ場所から次に見える日食と月食の時刻も出す。ドーム内では自宅の寸法・屋根・窓・隣家をパラメトリックに入力し、影の落ち方と窓ごとの日射取得熱量(kWh)を晴天モデルで可視化。屋根を半透明にしたカットアウェイで、室内のどこまで日射が届くか(床の日向パッチ・侵入距離・照射面積)も3D表示(パッシブデザイン検討向け)。日時スクラバーで過去未来の空を探索でき、状態はURLで共有可能。日本語/英語対応。",
     trackedPackages: ["vite", "typescript", "three", "leaflet"],
     category: "Tool",
     platform: "web",
     services: ["Cloudflare Workers"],
     createdAt: "2026-07-07",
-    updatedAt: "2026-11-02",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/skydial",
     githubVisibility: "public",
     // WebP because it is a featured card whose request starts before LCP (108KB PNG -> 31KB)
@@ -465,7 +465,7 @@ export const rawProjects: RawProject[] = [
     highlight:
       "太陽と月の位置を天文計算で求め、室内に差し込む日射を3D可視化する PWA。",
     technicalOverview:
-      "天体計算は依存ゼロの自前実装（Meeus準拠: 太陽ch.25 ~0.01°/月ch.47 truncated+視差 ~0.05°/月相ch.48、朔望・夏至冬至は離角/黄経クロッシングを二分法で求解）で、JPL Horizons・USNO・国立天文台こよみとfixture突合済み。日射取得シミュレーションはIneichen–Perez晴天モデル+Hay–Davies傾斜面散乱（pvlib-python生成fixtureと0.1%突合）、遮蔽は建物・屋根・軒・隣家を三角形メッシュ化しMöller–Trumboreでレイトレース（表示用Three.jsメッシュと計算用ジオメトリは同一ソース）。\n\n室内可視化は窓4隅を太陽方向へ床面投影しSutherland–Hodgmanで建物footprintにクリップする幾何計算(建物全体を1部屋として扱う簡略化)。Three.jsドームとLeaflet地図はタブ初回表示時の動的import（初期17.4kB gzip）。\n\nARはRz(α)Rx(β)Ry(γ)回転行列で任意姿勢の視線方位/ピッチ/ロールを算出し、Android磁北には国土地理院 磁気図2020.0近似式で真北補正（日本域）。厳格CSP+Permissions-Policy(camera/geolocation/センサー=self)のままPWAオフライン動作（地図タイルのみ要ネット）。",
+      "天体計算は依存ゼロの自前実装（Meeus準拠: 太陽ch.25 ~0.01°/月ch.47+視差 ~0.02°/月相ch.48/日食・月食ch.54、朔望・夏至冬至は離角/黄経クロッシングを二分法で求解）で、JPL Horizons・USNO・国立天文台こよみとfixture突合済み。日射取得シミュレーションはIneichen–Perez晴天モデル+Hay–Davies傾斜面散乱（pvlib-python生成fixtureと0.1%突合）、遮蔽は建物・屋根・軒・隣家を三角形メッシュ化しMöller–Trumboreでレイトレース（表示用Three.jsメッシュと計算用ジオメトリは同一ソース）。\n\n室内可視化は窓4隅を太陽方向へ床面投影しSutherland–Hodgmanで建物footprintにクリップする幾何計算(建物全体を1部屋として扱う簡略化)。Three.jsドームとLeaflet地図はタブ初回表示時の動的import（初期17.4kB gzip）。\n\nARはRz(α)Rx(β)Ry(γ)回転行列で任意姿勢の視線方位/ピッチ/ロールを算出し、Android磁北には国土地理院 磁気図2020.0近似式で真北補正（日本域）。厳格CSP+Permissions-Policy(camera/geolocation/センサー=self)のままPWAオフライン動作（地図タイルのみ要ネット）。",
     architecture: {
       layers: [
         {
@@ -491,8 +491,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 98.85, branches: 95.76, functions: 98.91, lines: 99.18,
-      tests: 495, measuredAt: "2026-12-23",
+      statements: 98.92, branches: 95.94, functions: 99, lines: 99.23,
+      tests: 522, measuredAt: "2026-12-23",
       notes: "純ロジック層(astro/state/i18n/測地/AR姿勢・投影/朔望ソルバー/偏角/TZ推定/日射sunsim一式+室内床パッチ幾何)を100%閾値ゲート。天体計算はJPL Horizons(0.002°一致)・USNO(出没±75s・朔望±10分)・極夜白夜/月の出なし日エッジ込みで突合。日射はpvlib-python生成fixtureと0.1%突合+物理不変量(冬至南面>夏至南面・冬至の床侵入深さ>夏至等)。UI層(app/main/ui/views)も96%前後の閾値で計測(数値は全体)",
     },
     securityScores: {
@@ -511,13 +511,13 @@ export const rawProjects: RawProject[] = [
     id: "utility-tracker",
     name: "光熱費トラッカー",
     description:
-      "電気(TEPCO)・ガス(LPIO)・水道(東京都水道局)の料金と使用量を1か所に集約し、月別料金の推移・合計、使用量と実効単価、前年同月比・季節性をグラフで可視化する個人用ダッシュボード。CSV取込＋手入力で登録し、Supabase にクラウド同期。",
+      "電気(TEPCO)・ガス(LPIO)・水道(東京都水道局)の料金と使用量を1か所に集約し、月別料金の推移・合計、使用量と実効単価、前年同月比・季節性をグラフで可視化する個人用ダッシュボード。前年との差は使用量の分と単価の分に分けて示し、登録がまだの請求も知らせる。前年との差は使用量の分と単価の分に分けて示し、登録がまだの請求も知らせる。CSV取込＋手入力で登録し、Supabase にクラウド同期。",
     trackedPackages: ["next", "react", "typescript", "@supabase/supabase-js"],
     category: "Tool",
     platform: "web",
     services: ["Cloudflare Workers", "Supabase"],
     createdAt: "2026-07-01",
-    updatedAt: "2026-11-02",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/utility-tracker",
     githubVisibility: "public",
     liveUrl: "https://utility-tracker.saitotakuya0719.workers.dev",
@@ -546,8 +546,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 98.3, branches: 94.8, functions: 96.9, lines: 98.86,
-      tests: 439, measuredAt: "2026-12-23",
+      statements: 98.42, branches: 95.2, functions: 97.19, lines: 98.89,
+      tests: 449, measuredAt: "2026-12-23",
       notes: "lib層(aggregate/csv/domain/export/utils)を100%閾値ゲート。UI層(components/app)も閾値付きで計測(数値は全体)。supabase.ts(ネットワーク)とpdfText.tsは対象外",
     },
     securityScores: {
@@ -571,7 +571,7 @@ export const rawProjects: RawProject[] = [
     platform: "web",
     services: ["Cloudflare Workers"],
     createdAt: "2026-04-20",
-    updatedAt: "2026-11-02",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/lifeplan-simulator",
     githubVisibility: "public",
     liveUrl: "https://lifeplan-simulator.saitotakuya0719.workers.dev",
@@ -610,13 +610,13 @@ export const rawProjects: RawProject[] = [
   {
     id: "housing-performance-simulator",
     name: "住宅性能シミュレーター",
-    description: "断熱・気密性能と設備選択を初期費用と30年ランニングコストの両面から比較。",
+    description: "断熱・気密性能と設備選択を初期費用と30年ランニングコストの両面から比較。太陽光の売電収入や点検・交換の費用も含め、結果は PDF に書き出せる。太陽光の売電収入や点検・交換の費用も含め、結果は PDF に書き出せる。",
     trackedPackages: ["next", "react"],
     category: "Simulator",
     platform: "web",
     services: ["Cloudflare Workers"],
     createdAt: "2026-04-28",
-    updatedAt: "2026-11-02",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/housing-performance-simulator",
     githubVisibility: "public",
     liveUrl: "https://housing-performance-simulator.saitotakuya0719.workers.dev",
@@ -637,7 +637,7 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 97, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 98.9, branches: 93.71, functions: 99.35, lines: 99.52,
-      tests: 562, measuredAt: "2026-12-23",
+      tests: 575, measuredAt: "2026-12-23",
       notes: "lib 配下は lib/housing が 99.25%、ほかは 100% / 全体 98.9%（statements）。Select/Dialog/Input/各 step interaction と、/simulator の遅延読み込み・事前生成 HTML まで網羅",
     },
     securityScores: {
@@ -748,7 +748,7 @@ export const rawProjects: RawProject[] = [
     platform: "web",
     services: ["Cloudflare Workers"],
     createdAt: "2021-03-26",
-    updatedAt: "2026-11-02",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/elparaiso",
     githubVisibility: "public",
     liveUrl: "https://elparaiso.saitotakuya0719.workers.dev",
@@ -768,8 +768,8 @@ export const rawProjects: RawProject[] = [
     emoji: "🌴",
     lighthouseScores: { performance: 96, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
-      statements: 98.93, branches: 97.8, functions: 100, lines: 100,
-      tests: 153, measuredAt: "2026-12-23",
+      statements: 99.06, branches: 97.02, functions: 100, lines: 100,
+      tests: 160, measuredAt: "2026-12-23",
       notes: "src 配下を OG 画像を除いてすべて計測し、閾値は lines 98 / statements 96 / functions 98 / branches 93。csp-nonce.test.ts・worker-entry.test.ts・raw-html.test.ts が nonce の付け方・Worker の入口・生 HTML の出口を固定",
     },
     securityScores: {
@@ -831,13 +831,13 @@ export const rawProjects: RawProject[] = [
   {
     id: "acro-finder",
     name: "ACRO/FINDER",
-    description: "トリッキング・パルクールなどアクロバットを練習できる施設を地図とリストで検索。営業時間・器具・レッスン・現在地からの距離を確認できる。全国46都道府県の施設251件と大会・ジャム等のイベント40件を収録し、都道府県別ページを含む302ページをsitemapで配信。",
+    description: "トリッキング・パルクールなどアクロバットを練習できる施設を地図とリストで検索。営業時間・器具・レッスン・現在地からの距離を確認できる。全国46都道府県の施設251件と大会・ジャム等のイベント41件（申し込み先と締め切りつき。カレンダーに登録できる）を収録し、都道府県別ページを含む302ページをsitemapで配信。",
     trackedPackages: ["next", "react", "typescript"],
     category: "Tool",
     platform: "web",
     services: ["Cloudflare Workers", "Cloudflare Web Analytics"],
     createdAt: "2026-05-20",
-    updatedAt: "2026-11-02",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/acro-finder",
     githubVisibility: "public",
     liveUrl: "https://acro-finder.saitotakuya0719.workers.dev",
@@ -861,8 +861,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 98.95, branches: 97.09, functions: 99.1, lines: 99.64,
-      tests: 464, measuredAt: "2026-12-23",
+      statements: 98.98, branches: 97.23, functions: 99.13, lines: 99.65,
+      tests: 480, measuredAt: "2026-12-23",
       notes: "計測対象は lib層 + コンポーネント + app(地図ライブラリ依存の InteractiveMap を除く)。全体に閾値ゲート(lines 97 / statements 96 / functions 96 / branches 94)を設定",
     },
     securityScores: {
@@ -880,13 +880,13 @@ export const rawProjects: RawProject[] = [
   {
     id: "snippet-sprint",
     name: "Snippet Sprint",
-    description: "実コードのスニペットを1問ずつ打って学ぶプログラミング・タイピングゲーム。TS/JS・Python・Go・Rust・Java・C++・C・Zig・Fortran・C#・Swift・Kotlin・Dart・Scala・Ruby・PHP・SQL・R・Julia・Bash・PowerShell・Perl・Lua・Groovy・Elixir・Haskell・Erlang・OCaml・F#・HTML・CSS の32言語・計700問（基本構文・有名アルゴリズム・記号ドリル）を収録。記号・camelCase・実コードの流れを WebGL のネオンステージで練習し、WPM・正確率・弱点分析を確認。",
+    description: "実コードのスニペットを1問ずつ打って学ぶプログラミング・タイピングゲーム。TS/JS・Python・Go・Rust・Java・C++・C・Zig・Fortran・C#・Swift・Kotlin・Dart・Scala・Ruby・PHP・SQL・R・Julia・Bash・PowerShell・Perl・Lua・Groovy・Elixir・Haskell・Erlang・OCaml・F#・HTML・CSS の32言語・計700問（基本構文・有名アルゴリズム・記号ドリル）を収録。記号・camelCase・実コードの流れを WebGL のネオンステージで練習し、WPM・正確率・弱点分析を確認。つまずいた文字をプレイをまたいで覚え、その文字が多い問題から練習できる。つまずいた文字をプレイをまたいで覚え、その文字が多い問題から練習できる。",
     trackedPackages: ["three", "vite", "typescript"],
     category: "Game",
     platform: "web",
     services: ["Cloudflare Workers"],
     createdAt: "2026-06-23",
-    updatedAt: "2026-11-02",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/snippet-sprint",
     githubVisibility: "public",
     ogImage: "/og/snippet-sprint.png",
@@ -906,8 +906,8 @@ export const rawProjects: RawProject[] = [
       measuredAt: "2026-10-27",
     },
     testCoverage: {
-      statements: 99.52, branches: 97.63, functions: 100, lines: 99.88,
-      tests: 270, measuredAt: "2026-12-23",
+      statements: 99.57, branches: 97.94, functions: 100, lines: 99.89,
+      tests: 299, measuredAt: "2026-12-23",
       notes: "engine(純ロジック)を100%閾値ゲート。ui/input/modes/audio層も96〜98%の閾値で計測(数値は全体)。描画(render)層は対象外",
     },
     securityScores: {
@@ -1041,7 +1041,7 @@ export const rawProjects: RawProject[] = [
     emoji: "🧭",
     testCoverage: {
       statements: 99.67, branches: 98.85, functions: 100, lines: 100,
-      tests: 1644, measuredAt: "2026-12-23",
+      tests: 1641, measuredAt: "2026-12-23",
       notes: "engine(content/quiz/progress/freshness/markdown)+i18n+lib層（CSP と nonce の処理）を100%閾値ゲート。content.test.tsが149レッスン+モデル16件+年表183件+用語206語の整合性(id一意・ja/en非空・出典https・lastVerified妥当・日付昇順等)を横断検証。加えてquiz-block中心にUIコンポーネント層のテスト29本(jsdom+testing-library)を追加し、locale-switcherの実装バグ(pathname未検出時のフォールバック不備)を検出・修正。components/app層も95%前後の閾値で計測(数値は全体)。trust-boundary.test.tsx が dangerouslySetInnerHTML を許可リストのファイルに限り、敵対的な入力で生 HTML が出ないことを検証",
     },
     securityScores: {

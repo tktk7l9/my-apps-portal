@@ -3,7 +3,7 @@ title: どのページを共有してもトップページになる — Next.js 
 date: 2026-12-22
 summary: ルートレイアウトに書いた openGraph の題名と URL は、自分の openGraph を持たない全ページに引き継がれる。Next.js の 8 本で下層ページがトップページとして共有されていた。題名と説明を消し、URL を「./」にして直した。
 tags: [nextjs, seo, ogp, testing]
-apps: [acro-finder, ai-news-feed-app, ai-primer, elparaiso, housing-performance-simulator, lifeplan-simulator, service-anatomy, my-apps-portal]
+apps: [acro-finder, ai-primer, elparaiso, housing-performance-simulator, lifeplan-simulator, service-anatomy, my-apps-portal]
 sources:
   - https://github.com/tktk7l9/acro-finder/pull/111
   - https://github.com/tktk7l9/ai-primer/pull/114

@@ -3,8 +3,8 @@ import type { Category, RawProject } from "./types";
 // Content counts quoted in description / technicalOverview / notes (articles, lessons, facilities,
 // events, ...) were checked against each repository's origin default branch on 2026-12-22. testCoverage
 // figures were re-read on 2026-12-22 from the latest green CI run of each default branch (its date is the
-// measuredAt); lifeplan-simulator (its CI runs no coverage) was run locally that day, ai-news-feed-app adds
-// its two suites, and sumai-log adds its four. securityScores were re-run on 2026-12-21 from each lockfile
+// measuredAt); lifeplan-simulator (its CI runs no coverage) was run locally that day, and sumai-log
+// adds its four suites. securityScores were re-run on 2026-12-21 from each lockfile
 // (npm audit --omit=dev / pnpm audit --prod; totalDependencies is the production count).
 // roba-hud has not changed since its CI of 2026-10-06 and cannot be rebuilt with the current local toolchain.
 export const rawProjects: RawProject[] = [
@@ -650,54 +650,6 @@ export const rawProjects: RawProject[] = [
       grade: "A+", score: 125, passed: 12, total: 12, measuredAt: "2026-10-27",
       notes:
         "Mozilla Observatory v2 で 12/12（2026-10-11・B 75 から改善）。HTML の応答ごとに Worker（worker.ts）が script-src の 'unsafe-inline' を毎リクエストの nonce に置き換え、インラインの JavaScript にだけ同じ nonce を付ける（'strict-dynamic' なし）。解析ビーコンは HTML に書かずハイドレーション後に追加する",
-    },
-  },
-  {
-    id: "ai-news-feed-app",
-    name: "AIニュース・ダイジェスト",
-    description: "毎朝6時（JST）更新するAI関連トピックの日本語ダイジェストWebアプリ。カテゴリ別閲覧・アーカイブ対応。サイドバーには出典と確認日つきの主要AIモデル一覧（21件）、記事が無い状態にはAI雑学（199本）を表示する。",
-    trackedPackages: ["next", "react", "@supabase/supabase-js", "effect"],
-    category: "Tool",
-    platform: "web",
-    services: ["Cloudflare Workers", "Supabase", "Google Gemini"],
-    createdAt: "2026-04-26",
-    updatedAt: "2026-11-02",
-    githubUrl: "https://github.com/tktk7l9/ai-news-feed-app",
-    githubVisibility: "public",
-    liveUrl: "https://ai-news-feed-app.saitotakuya0719.workers.dev",
-    // Static WebP copy of the app's /opengraph-image (fetched once on 2026-10-06). A Worker cannot
-    // fetch another workers.dev host of the same account (Cloudflare error 1042), so /api/ogp is
-    // unusable for these, and linking the app's own image cross-origin costs its Worker CPU per view
-    ogImage: "/og/ai-news-feed-app.webp",
-    favicon: "/favicons/ai-news-feed-app.svg",
-    technicalOverview:
-      "Cloudflare Cron Triggers が毎朝6時(JST)に2つのジョブを順に動かす。1つ目が各社 RSS を取得(rss-parser)して Supabase(Postgres)に保存し、2つ目が Gemini で日本語ダイジェストを生成して保存する。無料プランの上限（CPU 10ミリ秒・外部リクエスト50回）は Worker の呼び出しごとにかかるので、ジョブは別々の呼び出しに分けている。arXiv は1日に800件を超えることがあるため、フィードは新しい40件だけを解析し、候補はソースごとに30件までに絞って処理時間を抑える。閲覧時は Next.js が Supabase から取得して配信する。古い記録を消すクリーンアップ用 Cron も備える。Gemini の混雑は 15秒・45秒・135秒の間隔で再試行し、1 回の呼び出しは 2 分で打ち切る。失敗した日は 13:00 の Cron が作り直し、記事の保存まで進んで止まった日は総括だけを作り足す。その日の分があれば何もしない。\n\nHTML は Worker のエントリ（Cron 用のラッパーを兼ねる worker.js）が script-src の 'unsafe-inline' を毎リクエストの nonce に置き換え、インラインの JavaScript にだけ同じ nonce を付ける。フィード由来の文字列は必ずテキストとして描画し、生の HTML を差し込む書き方はテストで禁止している。",
-    architecture: {
-      layers: [
-        { nodes: [{ label: "Cloudflare Cron Triggers", sublabel: "毎朝6時 JST / cleanup", kind: "server" }], connector: "① RSS取得 → Gemini要約" },
-        { nodes: [{ label: "Google Gemini API", sublabel: "日本語ダイジェスト生成", kind: "external" }], connector: "② ジョブが結果を保存" },
-        { nodes: [{ label: "Supabase", sublabel: "Postgres 永続化", kind: "storage" }], connector: "③ 閲覧時に取得" },
-        { nodes: [{ label: "Next.js · Cloudflare Workers", sublabel: "SSR / Cron ルート", kind: "server" }], connector: "④ 配信 (HTTPS)" },
-        { nodes: [{ label: "ブラウザ (React 19)", sublabel: "カテゴリ・アーカイブ", kind: "client" }] },
-      ],
-    },
-    emoji: "📰",
-    lighthouseScores: { performance: 95, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
-    testCoverage: {
-      statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 251, measuredAt: "2026-12-23",
-      notes: "カバレッジの数値は vitest の UI テスト 69 件（components・app の .tsx、OG 画像を除く）のもの。lib（RSS の取得・Gemini の要約・候補の選び方・CSP の nonce・Cron の認証など）は Node の test runner で別に 182 件を実行していて、カバレッジは計測していない。テスト件数は両方の合計",
-    },
-    securityScores: {
-      score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 39, tool: "npm", measuredAt: "2026-12-21",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
-    },
-    secretScan: { leaks: 0, commits: 130, measuredAt: "2026-10-05", notes: "誤検知1件（公開用の Cloudflare Web Analytics ビーコン token）を除外" },
-    securityHeaders: {
-      grade: "A+", score: 125, passed: 12, total: 12, measuredAt: "2026-10-27",
-      notes:
-        "Mozilla Observatory v2 で 12/12（2026-10-11・B 75 から改善）。HTML の応答ごとに Worker（worker.ts）が script-src の 'unsafe-inline' を毎リクエストの nonce に置き換え、インラインの JavaScript にだけ同じ nonce を付ける（'strict-dynamic' なし）。ビーコンは表示後に追加し、COOP（same-origin）を付けた",
     },
   },
   {

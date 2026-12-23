@@ -1,14 +1,14 @@
 ---
 title: Vercel から Cloudflare Workers へ公開アプリをまとめて移した記録
 date: 2026-10-06
+updated: 2026-12-23
 summary: 2026-08-11 の Vercel 停止から始まった移行の定型手順と、_headers のカンマ連結・html_handling の 307・OpenNext の Cron ラッパー・nonce CSP・esbuild 未宣言・SITE_URL の localhost 化といった罠。
 tags: [cloudflare-workers, vercel, migration, opennext, vite]
-apps: [lumen-bloom, skydial, snippet-sprint, resume, acro-finder, ai-news-feed-app, chronoscroll]
+apps: [lumen-bloom, skydial, snippet-sprint, resume, acro-finder, chronoscroll]
 sources:
   - https://github.com/tktk7l9/lumen-bloom
   - https://github.com/tktk7l9/resume/pull/33
   - https://github.com/tktk7l9/acro-finder
-  - https://github.com/tktk7l9/ai-news-feed-app/pull/22
   - https://github.com/tktk7l9/glsl-atelier
 ---
 
@@ -46,6 +46,5 @@ Next.js アプリは `@opennextjs/cloudflare` で、`main: ".open-next/worker.js
 
 - lumen-bloom 移行コミット 1205320（2026-08-11）、`public/_headers`、`wrangler.jsonc`
 - [resume PR #33](https://github.com/tktk7l9/resume/pull/33) — Next.js アプリ最初の移行、optimizeCss と pnpm override の記録
-- [ai-news-feed-app PR #22](https://github.com/tktk7l9/ai-news-feed-app/pull/22) — Cron ラッパー `worker.js`
 - acro-finder `lib/csp.ts`・`lib/site.ts`・migration commit 06fa7ec（2026-09-14）
 - glsl-atelier `public/_headers` と `wrangler.jsonc` のコメント

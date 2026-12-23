@@ -1,16 +1,16 @@
 ---
 title: Next.js 7 本の CSP を Worker の nonce にして、Observatory を A+ にした
 date: 2026-10-13
+updated: 2026-12-23
 summary: Next.js 7 本の CSP を、Worker が HTML ごとに nonce を付ける方式に揃えて Observatory を A+ 125 にした。'strict-dynamic' を付けない理由と、nonce の信頼境界、塞いだ SVG の script href の穴。
 tags: [csp, security, observatory, cloudflare-workers, nextjs]
-apps: [ai-primer, elparaiso, lifeplan-simulator, housing-performance-simulator, utility-tracker, resume, ai-news-feed-app, service-anatomy]
+apps: [ai-primer, elparaiso, lifeplan-simulator, housing-performance-simulator, utility-tracker, resume, service-anatomy]
 sources:
   - https://github.com/tktk7l9/service-anatomy/pull/121
   - https://github.com/tktk7l9/service-anatomy/pull/129
   - https://github.com/tktk7l9/ai-primer/pull/68
   - https://github.com/tktk7l9/ai-primer/pull/69
   - https://github.com/tktk7l9/elparaiso/pull/54
-  - https://github.com/tktk7l9/ai-news-feed-app/pull/56
   - https://developer.mozilla.org/en-US/observatory
 ---
 
@@ -50,5 +50,5 @@ HTMLRewriter には、Next 自身のインライン script と注入されたも
 
 - [service-anatomy PR #121](https://github.com/tktk7l9/service-anatomy/pull/121)（Worker で nonce を付ける設計）・[#129](https://github.com/tktk7l9/service-anatomy/pull/129)（対象をインラインの JavaScript に絞る・信頼境界のテスト）
 - [ai-primer PR #68](https://github.com/tktk7l9/ai-primer/pull/68)・[#69](https://github.com/tktk7l9/ai-primer/pull/69)、[elparaiso PR #54](https://github.com/tktk7l9/elparaiso/pull/54)、[lifeplan-simulator PR #104](https://github.com/tktk7l9/lifeplan-simulator/pull/104)・[#105](https://github.com/tktk7l9/lifeplan-simulator/pull/105)、[housing-performance-simulator PR #80](https://github.com/tktk7l9/housing-performance-simulator/pull/80)・[#83](https://github.com/tktk7l9/housing-performance-simulator/pull/83)
-- [utility-tracker PR #65](https://github.com/tktk7l9/utility-tracker/pull/65)・[#66](https://github.com/tktk7l9/utility-tracker/pull/66)、[resume PR #68](https://github.com/tktk7l9/resume/pull/68)・[#70](https://github.com/tktk7l9/resume/pull/70)、[ai-news-feed-app PR #55](https://github.com/tktk7l9/ai-news-feed-app/pull/55)・[#56](https://github.com/tktk7l9/ai-news-feed-app/pull/56)
+- [utility-tracker PR #65](https://github.com/tktk7l9/utility-tracker/pull/65)・[#66](https://github.com/tktk7l9/utility-tracker/pull/66)、[resume PR #68](https://github.com/tktk7l9/resume/pull/68)・[#70](https://github.com/tktk7l9/resume/pull/70)
 - [MDN HTTP Observatory](https://developer.mozilla.org/en-US/observatory)、[MDN: script-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src)（'strict-dynamic' があるとホストの許可は無視される）

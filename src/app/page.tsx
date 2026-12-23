@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { StatsSummary } from "@/components/StatsSummary";
 import { ProjectTable } from "@/components/ProjectTable";
@@ -14,6 +15,10 @@ import {
   collectVersionCheckEntries,
   filterVersionStatusesForProjects,
 } from "@/lib/version-filter";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

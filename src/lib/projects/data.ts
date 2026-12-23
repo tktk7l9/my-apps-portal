@@ -51,13 +51,13 @@ export const rawProjects: RawProject[] = [
     id: "service-anatomy",
     name: "Service Anatomy",
     description:
-      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事142本+2サービスを突き合わせる比較解剖50本。入力した内容がAIの学習に使われるかを50サービスで比べる一覧も持つ。技術1,162件・タグ256件・カテゴリ7件の横断ページを含め3,248ページ（sitemapのURL数）を全てビルド時に生成する。",
-    trackedPackages: ["next", "react", "unified"],
+      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事143本+2サービスを突き合わせる比較解剖56本。入力した内容がAIの学習に使われるかを51サービスで比べる一覧も持つ。技術1,164件・タグ256件・カテゴリ7件の横断ページを含め3,266ページ（sitemapのURL数）を全てビルド時に生成する。",
+    trackedPackages: ["astro", "react", "unified"],
     category: "Other",
     platform: "web",
     services: ["Cloudflare Workers", "Cloudflare Web Analytics"],
     createdAt: "2026-07-16",
-    updatedAt: "2026-11-03",
+    updatedAt: "2026-12-23",
     githubUrl: "https://github.com/tktk7l9/service-anatomy",
     githubVisibility: "public",
     // Custom domain. The workers.dev root answers a broken redirect (404), so link here directly
@@ -68,11 +68,11 @@ export const rawProjects: RawProject[] = [
     ogImage: "/og/service-anatomy.webp",
     favicon: "/favicons/service-anatomy.svg",
     technicalOverview:
-      "Next.js 16 (App Router) + React 19。全HTMLルートを全ルートSSG(generateStaticParams + dynamicParams=false)で3,248ページを事前生成し、Cloudflare Workers から配信。Worker には Next のサーバーを入れず OpenNext のルーティング層だけを載せ、起動時に読むスクリプトを 13.9MB から 2.1MB にした（gzip 後 2.2MB → 0.1MB）。サーバーが要るルートが増えたらビルドを失敗させる。CSPはnext.configの静的ヘッダーを基準に、HTMLはWorkerの入口で毎リクエストのnonceへ差し替える（nonceはインラインのJavaScriptだけに付ける）。\n\n記事はcontent/articles/<slug>/{ja,en}.mdのgray-matter frontmatter(解剖スコア・techStack確度3段階・出典)+remark-directive拡張(:::fact/:::guess/:::pull/::scorecard/::techstack)。ディレクティブはマーカーdiv化→純関数split→Reactコンポーネントをinterleave描画(dangerouslySetInnerHTML内にコンポーネントを差し込む問題を回避)。ja/enの言語中立フィールド等価・confirmedへの一次情報URL必須をcontent.test.tsがCI強制。キャンペーンの終了日のように期限のある記述はfrontmatterのexpiresに登録し、期限を過ぎるとnpm run freshnessとテストのtodoに一覧で出る。\n\nヒーローは著作権フリーのシード生成SVG解剖図。エディトリアルデザイン(欧文セリフNewsreader約2KBのみWebフォント・JP明朝はシステム=2026-07-16 の実測で LH perf 72→99)。RSS 2.0/sitemap(hreflang)/BlogPosting JSON-LD/記事別動的OG(スコア入り雑誌表紙風)。",
+      "Astro 7 の静的サイト。React 19 はビルド時に HTML を作るためだけに使い、ブラウザには送らない。全ページをビルド時に生成し、Cloudflare Workers の静的アセットとして配信する。Worker は約10KBで、旧ドメインと末尾スラッシュの転送・セキュリティヘッダー・CSP だけを受け持つ。ブラウザで動くのはメニュー・絞り込み・計測の素の TypeScript だけ。HTML にインラインのスクリプトもスタイルも無いので、CSP は unsafe-inline も nonce も使わない。ビルドの最後に scripts/check-dist.mjs が、リンク切れ・canonical・CSP に反する記述・RSS の件数などを全ページで検査し、違反があれば失敗させる。\n\n2026-12-23 に Next.js 16 + OpenNext から移行した。全3,264ページの本文が移行前と同じことを機械で突き合わせて確かめ、本番のホームの転送量は 206KB から 51KB になった（Lighthouse mobile、3回の中央値。計測ビーコンを除く）。\n\n記事はcontent/articles/<slug>/{ja,en}.mdのgray-matter frontmatter(解剖スコア・techStack確度3段階・出典)+remark-directive拡張(:::fact/:::guess/:::pull/::scorecard/::techstack)。ディレクティブはマーカーdiv化→純関数split→Reactコンポーネントをinterleave描画(dangerouslySetInnerHTML内にコンポーネントを差し込む問題を回避)。ja/enの言語中立フィールド等価・confirmedへの一次情報URL必須をcontent.test.tsがCI強制。キャンペーンの終了日のように期限のある記述はfrontmatterのexpiresに登録し、期限を過ぎるとnpm run freshnessとテストのtodoに一覧で出る。\n\nヒーローは著作権フリーのシード生成SVG解剖図。エディトリアルデザイン(欧文セリフNewsreader約2KBのみWebフォント・JP明朝はシステム=2026-07-16 の実測で LH perf 72→99)。RSS 2.0/sitemap(hreflang)/BlogPosting JSON-LD/記事別動的OG(スコア入り雑誌表紙風)。",
     architecture: {
       layers: [
-        { nodes: [{ label: "ブラウザ", sublabel: "静的HTML中心(クライアントJS最小) / light-dark自動 / 言語切替", kind: "client" }], connector: "HTTPS" },
-        { nodes: [{ label: "Cloudflare Workers", sublabel: "Next.js SSG(OpenNext の配信層のみ) / HTMLごとにCSP nonce / 記事mdはビルド時読込", kind: "edge" }], connector: "remark/rehype+directive変換" },
+        { nodes: [{ label: "ブラウザ", sublabel: "静的HTML(React の JS は送らない) / light-dark自動 / 言語切替", kind: "client" }], connector: "HTTPS" },
+        { nodes: [{ label: "Cloudflare Workers", sublabel: "Astro の静的HTML / 転送・ヘッダー・CSPだけの小さな Worker / 記事mdはビルド時読込", kind: "edge" }], connector: "remark/rehype+directive変換" },
         { nodes: [{ label: "GitHub Actions", sublabel: "CI(gitleaks/audit/typecheck/coverage100%/build/Lighthouseガード)", kind: "server" }] },
       ],
     },
@@ -82,23 +82,23 @@ export const rawProjects: RawProject[] = [
       "人気サービスを技術・UX・ビジネスの4面から解剖する日本語/英語マガジン。記事の整合性はCIで自動検証する。",
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 3105, measuredAt: "2026-12-23",
+      tests: 2945, measuredAt: "2026-12-23",
       notes: "engine(markdown/articles/tech/seo/feed/format)+i18n層を100%閾値ゲート。content.test.tsが全記事の横断整合性(ja/en言語中立フィールド等価・出典https+閲覧日・スコア0-5/0.5刻み・confirmed技術に一次情報URL必須・h2 4本以上・scorecard/techstack各1回・CJK括弧隣接の強調失敗検出・expiresの形式とja/enの日付一致)をCI強制。記事を追加すると自動でテスト対象に入る",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,
-      totalDependencies: 128, tool: "npm", measuredAt: "2026-12-21",
-      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件（2026-10 時点で残っていた braces の勧告 GHSA-vfj7-8cjw-p6xm は解消）",
+      totalDependencies: 274, tool: "npm", measuredAt: "2026-12-23",
+      notes: "本番依存（npm audit --omit=dev）は0件。開発依存を含めた npm audit も0件",
     },
     lighthouseScores: {
-      performance: 94, accessibility: 100, bestPractices: 100, seo: 100,
-      measuredAt: "2026-10-27",
+      performance: 99, accessibility: 100, bestPractices: 100, seo: 100,
+      measuredAt: "2026-12-23",
     },
     secretScan: { leaks: 0, commits: 362, measuredAt: "2026-10-05" },
     securityHeaders: {
-      grade: "A+", score: 125, passed: 12, total: 12, measuredAt: "2026-10-27",
+      grade: "A+", score: 130, passed: 12, total: 12, measuredAt: "2026-12-23",
       notes:
-        "Mozilla Observatory v2（2026-10-13 に serviceanatomy.com で再計測。2026-10-06 に B+ 80 から改善）。Next 16 の proxy は Node 専用で OpenNext が Node middleware に非対応のため、CSP の nonce は Worker の入口（worker.ts）で付ける。HTML の応答ごとに script-src の 'unsafe-inline' を毎リクエストの nonce に置き換え、インラインの JavaScript（src・href・xlink:href がなく、type が JavaScript か module のもの）にだけ HTMLRewriter で同じ nonce を付与（'strict-dynamic' なし。JSON-LD などのデータブロックには付けない）。ビーコンはハイドレーション後に追加するので HTML に SRI の無い外部スクリプトは無い。beacon.min.js はバージョンの付かない URL を Cloudflare が差し替える運用なので integrity は固定しない",
+        "Mozilla Observatory v2（2026-12-23 に serviceanatomy.com で再計測。Astro への移行で A+ 125 から改善）。HTML にインラインのスクリプトもスタイルも無いので、CSP は 'unsafe-inline' も nonce も使わず、script-src は自サイトとビーコンの配信元だけ、img-src はそのページが使う外部の画像の配信元だけを許す。ビーコンはページの読み込み後に追加するので HTML に SRI の無い外部スクリプトは無い。beacon.min.js はバージョンの付かない URL を Cloudflare が差し替える運用なので integrity は固定しない",
     },
   },
   {

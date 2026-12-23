@@ -1,14 +1,14 @@
 ---
 title: Effect 4 を 3 本のパイプラインに入れてみた
 date: 2026-10-06
+updated: 2026-12-23
 summary: 2026-09-30 GA の Effect 4.0 を、chronoscroll のビルドパイプライン・Somewhere Now の Cron・AI ニュースダイジェストの日次ジョブに同じ日に導入した記録。型付きの失敗、TestClock でのリトライ検証、Workers の CPU 上限との付き合い方。
 tags: [effect, typescript, cloudflare-workers, cron, error-handling]
-apps: [chronoscroll, somewhere-now, ai-news-feed-app]
+apps: [chronoscroll, somewhere-now]
 sources:
   - https://github.com/tktk7l9/chronoscroll/pull/40
   - https://github.com/tktk7l9/somewhere-now/pull/59
   - https://github.com/tktk7l9/somewhere-now/pull/60
-  - https://github.com/tktk7l9/ai-news-feed-app/pull/41
 ---
 
 Effect 4.0 が 2026-09-30 に GA になったので、10 月 4 日に 3 本のアプリの「IO が多く、失敗の種類を区別したい」部分だけを書き直しました。ブラウザに届くコードは触らず、ビルド時・Cron・サーバー側のジョブに限定しています。
@@ -50,4 +50,3 @@ Gemini とフィード取得は `Context.Reference` なので、テストはス�
 
 - [chronoscroll PR #40](https://github.com/tktk7l9/chronoscroll/pull/40)
 - [somewhere-now PR #59](https://github.com/tktk7l9/somewhere-now/pull/59)・[PR #60](https://github.com/tktk7l9/somewhere-now/pull/60)
-- [ai-news-feed-app PR #41](https://github.com/tktk7l9/ai-news-feed-app/pull/41)・PR #42

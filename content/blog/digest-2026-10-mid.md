@@ -4,7 +4,7 @@ date: 2026-10-13
 updated: 2026-11-02
 summary: 2026-10-11〜14 に全リポジトリへ入った変更のまとめ。Next.js 7 本の nonce CSP とページのキャッシュ、chronoscroll の特集 64 本と監査と表示の高速化、CSS Atelier の当たり判定、Service Anatomy の期限つきの記述、学習アプリと技の追加。
 tags: [digest, changelog]
-apps: [chronoscroll, service-anatomy, css-atelier, glsl-atelier, ai-primer, tricking-3d, acro-finder, lumen-bloom, ai-news-feed-app, my-apps-portal]
+apps: [chronoscroll, service-anatomy, css-atelier, glsl-atelier, ai-primer, tricking-3d, acro-finder, lumen-bloom, my-apps-portal]
 sources:
   - https://github.com/tktk7l9?tab=repositories
   - https://github.com/tktk7l9/service-anatomy/pull/128

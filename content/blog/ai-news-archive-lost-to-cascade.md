@@ -1,18 +1,20 @@
 ---
 title: 90 日残すはずの記事が 14 日で消えていた — ON DELETE CASCADE と掃除のジョブ
 date: 2026-12-22
+updated: 2026-12-23
 summary: AI ニュースのアーカイブは 90 日残す設計なのに、15 日以上前の日を開くと記事が 0 件だった。14 日で消す取得元の行に ON DELETE CASCADE が付いていて、記事も一緒に消えていた。朝のダイジェストが途中で止まる問題も、ジョブを分けて直した。
-tags: [ai-news-feed-app, postgres, supabase, cloudflare-workers, cron]
-apps: [ai-news-feed-app]
+tags: [postgres, supabase, cloudflare-workers, cron]
+apps: []
 sources:
-  - https://github.com/tktk7l9/ai-news-feed-app/pull/90
   - https://www.postgresql.org/docs/current/ddl-constraints.html
   - https://developers.cloudflare.com/workers/platform/limits/
 ---
 
-[AI ニュースダイジェスト](/?work=ai-news-feed-app)は、RSS から集めた記事を `raw_articles` に入れ、Gemini が選んで要約したものを `articles` に、その日の総括を `daily_digests` に保存します。残す期間は、記事と総括が 90 日、取得元の `raw_articles` が 14 日です。
+AI ニュースダイジェストは、RSS から集めた記事を `raw_articles` に入れ、Gemini が選んで要約したものを `articles` に、その日の総括を `daily_digests` に保存します。残す期間は、記事と総括が 90 日、取得元の `raw_articles` が 14 日です。
 
-2026-12-22 に本番のデータを見直すと、12/8 以前の日は総括だけがあり、記事は 1 件も残っていませんでした。修正は [#90](https://github.com/tktk7l9/ai-news-feed-app/pull/90) です。
+2026-12-22 に本番のデータを見直すと、12/8 以前の日は総括だけがあり、記事は 1 件も残っていませんでした。同じ日に直しました。
+
+このアプリは 2026-12-23 に公開を終え、リポジトリも削除しました。以下は当時の記録です。
 
 ## 掃除のジョブは、書いてあるとおりに動いていた
 
@@ -62,7 +64,6 @@ Gemini の返事が途中で切れたり JSON でなかったりすると、空�
 
 ## 参考
 
-- [ai-news-feed-app PR #90](https://github.com/tktk7l9/ai-news-feed-app/pull/90)
 - [PostgreSQL: Foreign Keys（ON DELETE の節）](https://www.postgresql.org/docs/current/ddl-constraints.html)
 - [Cloudflare Workers: Limits](https://developers.cloudflare.com/workers/platform/limits/)
 - 前の回: [朝のダイジェストが 20 日のうち 8 日欠けていた](/blog/ai-news-missing-morning-digests)

@@ -1,15 +1,15 @@
 ---
 title: CDN 向けの s-maxage がブラウザに届いていた — デプロイ後に消えたチャンクを読みに行く
 date: 2026-11-02
+updated: 2026-12-23
 summary: Vercel が書き換えていた Cache-Control が Workers ではそのままブラウザに届き、デプロイ後に古い RSC が消えたチャンクを読みに行って画面が崩れた。Worker のラッパーで書き換え、Next.js の 8 本に同じ修正を入れた。
 tags: [cloudflare-workers, nextjs, opennext, cache]
-apps: [resume, ai-primer, utility-tracker, elparaiso, ai-news-feed-app, lifeplan-simulator, service-anatomy, housing-performance-simulator]
+apps: [resume, ai-primer, utility-tracker, elparaiso, lifeplan-simulator, service-anatomy, housing-performance-simulator]
 sources:
   - https://github.com/tktk7l9/resume/pull/80
   - https://github.com/tktk7l9/ai-primer/pull/90
   - https://github.com/tktk7l9/utility-tracker/pull/71
   - https://github.com/tktk7l9/elparaiso/pull/60
-  - https://github.com/tktk7l9/ai-news-feed-app/pull/62
   - https://github.com/tktk7l9/housing-performance-simulator/pull/94
 ---
 
@@ -70,5 +70,5 @@ Worker のラッパーに小さな純関数を足しました。
 
 ## 参考
 
-- [resume PR #80](https://github.com/tktk7l9/resume/pull/80)・[ai-primer PR #90](https://github.com/tktk7l9/ai-primer/pull/90)・[utility-tracker PR #71](https://github.com/tktk7l9/utility-tracker/pull/71)・[elparaiso PR #60](https://github.com/tktk7l9/elparaiso/pull/60)・[ai-news-feed-app PR #62](https://github.com/tktk7l9/ai-news-feed-app/pull/62)・[housing-performance-simulator PR #94](https://github.com/tktk7l9/housing-performance-simulator/pull/94)
+- [resume PR #80](https://github.com/tktk7l9/resume/pull/80)・[ai-primer PR #90](https://github.com/tktk7l9/ai-primer/pull/90)・[utility-tracker PR #71](https://github.com/tktk7l9/utility-tracker/pull/71)・[elparaiso PR #60](https://github.com/tktk7l9/elparaiso/pull/60)・[housing-performance-simulator PR #94](https://github.com/tktk7l9/housing-performance-simulator/pull/94)
 - 関連: [Vercel から Workers への移行の記事](/blog/vercel-to-cloudflare-workers)、[incrementalCache の記事](/blog/opennext-incremental-cache-1102)

@@ -1,9 +1,10 @@
 ---
 title: 止まった接続は、例外より長く待たされる — 外部呼び出しのタイムアウトを全部見直す
 date: 2026-11-02
+updated: 2026-12-23
 summary: 2026-10-26 の全リポジトリのレビューで共通して多かった指摘は、外部呼び出しにタイムアウトが無いことだった。SDK ごとの渡し方の違い、上限の値の決め方、再試行に乗せる形、CI の audit-gate が失敗を合格にしていた件を整理する。
 tags: [reliability, security-review, cloudflare-workers, ci]
-apps: [ai-news-feed-app, chronoscroll, somewhere-now, acro-finder, resume, lumen-bloom, my-apps-portal]
+apps: [chronoscroll, somewhere-now, acro-finder, resume, lumen-bloom, my-apps-portal]
 sources:
   - https://github.com/tktk7l9/somewhere-now/pull/78
   - https://github.com/tktk7l9/acro-finder/pull/91
@@ -59,5 +60,5 @@ Workers は外向き fetch に壁時計の制限を設けないので、書か�
 ## 参考
 
 - [somewhere-now PR #78](https://github.com/tktk7l9/somewhere-now/pull/78)・[acro-finder PR #91](https://github.com/tktk7l9/acro-finder/pull/91)・[resume PR #86](https://github.com/tktk7l9/resume/pull/86)・[lumen-bloom PR #38](https://github.com/tktk7l9/lumen-bloom/pull/38)
-- [chronoscroll PR #97](https://github.com/tktk7l9/chronoscroll/pull/97)・[#103](https://github.com/tktk7l9/chronoscroll/pull/103)・[ai-news-feed-app PR #72](https://github.com/tktk7l9/ai-news-feed-app/pull/72)・[my-apps-portal PR #96](https://github.com/tktk7l9/my-apps-portal/pull/96)
+- [chronoscroll PR #97](https://github.com/tktk7l9/chronoscroll/pull/97)・[#103](https://github.com/tktk7l9/chronoscroll/pull/103)・[my-apps-portal PR #96](https://github.com/tktk7l9/my-apps-portal/pull/96)
 - 関連: [朝のダイジェストの記事](/blog/ai-news-missing-morning-digests)

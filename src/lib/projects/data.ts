@@ -51,7 +51,7 @@ export const rawProjects: RawProject[] = [
     id: "service-anatomy",
     name: "Service Anatomy",
     description:
-      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事143本+2サービスを突き合わせる比較解剖60本。入力した内容がAIの学習に使われるかを51サービスで比べる一覧も持つ。技術1,164件・タグ256件・カテゴリ7件の横断ページを含め3,274ページ（sitemapのURL数）を全てビルド時に生成する。",
+      "人気サービスを解剖する分析マガジン(日本語/英語)。1記事で1つのサービスを取り上げ、サービス解説・UX分析・技術構成の推定・ビジネスモデルの4面から公開情報ベースで読み解く。解剖スコア(4軸)・確度3段階の技術構成テーブル・事実/推測の明示ラベル・出典リスト付き。techStackデータから自動生成する技術データベース(横断ページ)を備える。記事144本+2サービスを突き合わせる比較解剖64本。入力した内容がAIの学習に使われるかを52サービスで比べる一覧も持つ。技術1,165件・タグ256件・カテゴリ7件の横断ページを含め3,286ページ（sitemapのURL数）を全てビルド時に生成する。",
     trackedPackages: ["astro", "react", "unified"],
     category: "Other",
     platform: "web",
@@ -82,7 +82,7 @@ export const rawProjects: RawProject[] = [
       "人気サービスを技術・UX・ビジネスの4面から解剖する日本語/英語マガジン。記事の整合性はCIで自動検証する。",
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 2986, measuredAt: "2026-12-23",
+      tests: 3451, measuredAt: "2026-12-23",
       notes: "engine(markdown/articles/tech/seo/feed/format)+i18n層を100%閾値ゲート。content.test.tsが全記事の横断整合性(ja/en言語中立フィールド等価・出典https+閲覧日・スコア0-5/0.5刻み・confirmed技術に一次情報URL必須・h2 4本以上・scorecard/techstack各1回・CJK括弧隣接の強調失敗検出・expiresの形式とja/enの日付一致)をCI強制。記事を追加すると自動でテスト対象に入る",
     },
     securityScores: {
@@ -835,7 +835,7 @@ export const rawProjects: RawProject[] = [
   {
     id: "my-apps-portal",
     name: "My Apps Portal",
-    description: "個人アプリの一覧・管理ポータル。依存パッケージのバージョン監視・脆弱性チェック・最終コミット日取得を自動化。各アプリの設計・技術選定・更新内容を書く開発ブログ（記事38本・/blog・RSS配信）を併設。",
+    description: "個人アプリの一覧・管理ポータル。依存パッケージのバージョン監視・脆弱性チェック・最終コミット日取得を自動化。各アプリの設計・技術選定・更新内容を書く開発ブログ（記事46本・/blog・RSS配信）を併設。",
     trackedPackages: ["next", "react", "tailwindcss", "typescript"],
     category: "Tool",
     platform: "web",
@@ -865,7 +865,7 @@ export const rawProjects: RawProject[] = [
     lighthouseScores: { performance: 92, accessibility: 100, bestPractices: 100, seo: 100, measuredAt: "2026-10-27" },
     testCoverage: {
       statements: 100, branches: 100, functions: 100, lines: 100,
-      tests: 530, measuredAt: "2026-12-23",
+      tests: 537, measuredAt: "2026-12-23",
       notes: "CI のカバレッジゲートは src/lib の純ロジック25ファイル(stats / version-status / featured / ogp / settled / security-score / blog の frontmatter・render・feed など)を100%閾値で強制。ブログ記事は content.test.ts が全記事の frontmatter・日付・アプリ id・内部リンク・出典節を検証。UIコンポーネント・app層は対象外",
     },
     securityScores: {
@@ -1064,7 +1064,7 @@ export const rawProjects: RawProject[] = [
     id: "ai-primer",
     name: "AI Primer",
     description:
-      "AIの用語・歴史・仕組み・使い方を体系的に学べるバイリンガル(日本語/英語)チュートリアル。基礎用語・歴史・LLMの仕組み・主要AI比較（ChatGPT・Claude・Gemini・Grok）・プロンプト術・AIエージェントとツール連携・コーディングAI・生成メディア・AIをもっと理解する・仕事でAIを使う・暮らしでAIを使う・AIと創作・AIと科学・自動運転とロボット・AIとセキュリティ・日本語とAI・現場で働くAI・防災とAI・歴史資料とAI・金融とAI・スポーツとAI・生きものとAI・AIと社会・活用と倫理の24トラック148レッスン。各レッスンに確認クイズと出典リンク、最終確認日バッジ付き。モデルカタログ（16件）・AI年表（177件）・用語集（204語）も収録。レッスンと用語集は日本語・英語で絞り込める。",
+      "AIの用語・歴史・仕組み・使い方を体系的に学べるバイリンガル(日本語/英語)チュートリアル。基礎用語・歴史・LLMの仕組み・主要AI比較（ChatGPT・Claude・Gemini・Grok）・プロンプト術・AIエージェントとツール連携・コーディングAI・生成メディア・AIをもっと理解する・仕事でAIを使う・暮らしでAIを使う・AIと創作・AIと科学・自動運転とロボット・AIとセキュリティ・日本語とAI・現場で働くAI・防災とAI・歴史資料とAI・金融とAI・スポーツとAI・生きものとAI・AIと社会・活用と倫理の24トラック149レッスン。各レッスンに確認クイズと出典リンク、最終確認日バッジ付き。モデルカタログ（16件）・AI年表（177件）・用語集（204語）も収録。レッスンと用語集は日本語・英語で絞り込める。",
     trackedPackages: ["next", "react", "unified"],
     category: "Tool",
     platform: "web",
@@ -1089,8 +1089,8 @@ export const rawProjects: RawProject[] = [
     emoji: "🧭",
     testCoverage: {
       statements: 99.67, branches: 98.85, functions: 100, lines: 100,
-      tests: 1636, measuredAt: "2026-12-23",
-      notes: "engine(content/quiz/progress/freshness/markdown)+i18n+lib層（CSP と nonce の処理）を100%閾値ゲート。content.test.tsが148レッスン+モデル16件+年表177件+用語204語の整合性(id一意・ja/en非空・出典https・lastVerified妥当・日付昇順等)を横断検証。加えてquiz-block中心にUIコンポーネント層のテスト29本(jsdom+testing-library)を追加し、locale-switcherの実装バグ(pathname未検出時のフォールバック不備)を検出・修正。components/app層も95%前後の閾値で計測(数値は全体)。trust-boundary.test.tsx が dangerouslySetInnerHTML を許可リストのファイルに限り、敵対的な入力で生 HTML が出ないことを検証",
+      tests: 1644, measuredAt: "2026-12-23",
+      notes: "engine(content/quiz/progress/freshness/markdown)+i18n+lib層（CSP と nonce の処理）を100%閾値ゲート。content.test.tsが149レッスン+モデル16件+年表183件+用語206語の整合性(id一意・ja/en非空・出典https・lastVerified妥当・日付昇順等)を横断検証。加えてquiz-block中心にUIコンポーネント層のテスト29本(jsdom+testing-library)を追加し、locale-switcherの実装バグ(pathname未検出時のフォールバック不備)を検出・修正。components/app層も95%前後の閾値で計測(数値は全体)。trust-boundary.test.tsx が dangerouslySetInnerHTML を許可リストのファイルに限り、敵対的な入力で生 HTML が出ないことを検証",
     },
     securityScores: {
       score: 100, critical: 0, high: 0, moderate: 0, low: 0,

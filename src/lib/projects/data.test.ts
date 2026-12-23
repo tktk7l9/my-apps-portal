@@ -80,6 +80,19 @@ function proseOf(project: RawProject): string[] {
   ].filter((text): text is string => text !== undefined);
 }
 
+describe("prose", () => {
+  // An edit applied twice once left the same sentence two times in five descriptions.
+  it("says each sentence only once", () => {
+    for (const project of rawProjects) {
+      for (const text of proseOf(project)) {
+        const sentences = text.split(/(?<=。)|\n+/).map((x) => x.trim()).filter(Boolean);
+        const repeated = sentences.filter((x, i) => sentences.indexOf(x) !== i);
+        expect(repeated, project.id).toEqual([]);
+      }
+    }
+  });
+});
+
 describe("measured values are internally consistent", () => {
   it("Lighthouse scores are integers in 0..100 with a valid, non-future date", () => {
     const today = todayInTokyo();

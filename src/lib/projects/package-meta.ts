@@ -6,6 +6,11 @@ export const packageMeta: Record<string, PackageMeta> = {
     docsUrl: "https://nextjs.org/docs",
     versionUrl: (v) => `https://github.com/vercel/next.js/releases/tag/v${v}`,
   },
+  astro: {
+    displayName: "Astro",
+    docsUrl: "https://docs.astro.build/",
+    versionUrl: (v) => `https://github.com/withastro/astro/releases/tag/astro%40${v}`,
+  },
   react: {
     displayName: "React",
     docsUrl: "https://react.dev",

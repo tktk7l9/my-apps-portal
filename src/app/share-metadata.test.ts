@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { listSlugs, readPost } from "@/lib/blog/load";
 import { metadata as rootMetadata } from "@/app/layout";
+import { metadata as homeMetadata } from "@/app/page";
 import { metadata as blogMetadata } from "@/app/blog/page";
 import { generateMetadata } from "@/app/blog/[slug]/page";
 import sitemap from "@/app/sitemap";
@@ -9,6 +10,11 @@ describe("share metadata", () => {
   it("leaves the X title and description to each page", () => {
     // Every page inherits the layout's twitter object: a title here would label every article with it
     expect(rootMetadata.twitter).toEqual({ card: "summary_large_image" });
+  });
+
+  it("gives the home page its own canonical URL, not one every page would inherit", () => {
+    expect(homeMetadata.alternates?.canonical).toBe("/");
+    expect(rootMetadata.alternates).toBeUndefined();
   });
 
   it("names a share image on the blog list, which an openGraph object would otherwise drop", () => {

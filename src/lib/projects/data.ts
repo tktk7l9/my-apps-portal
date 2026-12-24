@@ -655,7 +655,7 @@ export const rawProjects: RawProject[] = [
   {
     id: "tricking-3d",
     name: "Tricking 3D Analyzer",
-    description: "トリッキング / パルクールの190以上の技をThree.jsで3D表示し、回転軸・重心軌跡を可視化する分析ツール。技ごとに先に覚える技と次に挑戦できる技をたどれ、移動する技はカメラが体を追い、スマホでは注釈を番号の丸印にまとめる。",
+    description: "トリッキング / パルクール / ブレイクダンスの220以上の技をThree.jsで3D表示し、回転軸・重心軌跡を可視化する分析ツール。技ごとに先に覚える技と次に挑戦できる技をたどれ、移動する技はカメラが体を追い、スマホでは注釈を番号の丸印にまとめる。",
     trackedPackages: ["three", "vite", "typescript"],
     category: "Tool",
     platform: "web",
